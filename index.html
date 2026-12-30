@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <!-- Google Search Console ownership proof. Keep this line. -->
+  <meta name="google-site-verification" content="hseYY5URjpTF90sDqYmFmpb4pzFMnNsqngwtrtg9VuI">
+  <title>Free MP3 &amp; Video to Text Converter, Private | RXKMA</title>
+  <meta name="description" content="Convert MP3, audio and video to text free in your browser. Export transcripts or SRT subtitles, then translate them. No upload, and no sign-up to try.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- Site address: if it changes, update it here and in robots.txt and sitemap.xml -->
+  <link rel="canonical" href="https://stunning-syrniki-e34a05.netlify.app/">
+  <meta name="application-name" content="RXKMA">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RXKMA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://stunning-syrniki-e34a05.netlify.app/">
+  <meta property="og:title" content="Free MP3 &amp; Video to Text Converter, Private">
+  <meta property="og:description" content="Convert MP3, audio and video to text free in your browser. Export transcripts or SRT subtitles, then translate them. No upload, and no sign-up to try.">
+  <meta property="og:image" content="https://stunning-syrniki-e34a05.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RXKMA: turn speech into text, privately, in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://stunning-syrniki-e34a05.netlify.app/#org",
+        "name": "RXKMA",
+        "url": "https://stunning-syrniki-e34a05.netlify.app/",
+        "logo": "https://stunning-syrniki-e34a05.netlify.app/rxkma-logo-512.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://stunning-syrniki-e34a05.netlify.app/#website",
+        "url": "https://stunning-syrniki-e34a05.netlify.app/",
+        "name": "RXKMA",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://stunning-syrniki-e34a05.netlify.app/#org" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://stunning-syrniki-e34a05.netlify.app/#app",
+        "url": "https://stunning-syrniki-e34a05.netlify.app/",
+        "name": "RXKMA",
+        "description": "Free audio and video transcription that runs privately in your browser.",
+        "image": "https://stunning-syrniki-e34a05.netlify.app/og-image.png",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. The GPU quality options need a browser with WebGPU.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://stunning-syrniki-e34a05.netlify.app/#website" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Audio to text (MP3, WAV, M4A, OGG, FLAC)",
+          "Video to text (MP4, WebM)",
+          "Video to audio (MP3 or WAV)",
+          "Timestamped scripts and SRT subtitles",
+          "Translation of text, scripts and subtitles"
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #f4f5fb;
+      --surf: #fff;
+      --ink: #0f172a;
+      --mute: #64748b;
+      --line: #e2e8f0;
+      --acc: #4f46e5;
+      --acc2: #7c3aed;
+      --accsoft: #eef0ff;
+      --ok: #059669;
+      --sh: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --bg: #0a0e19;
+        --surf: #121827;
+        --ink: #e8ecf4;
+        --mute: #94a3b8;
+        --line: #232d42;
+        --acc: #8b93ff;
+        --acc2: #b18cff;
+        --accsoft: #1a2140;
+        --ok: #34d399;
+        --sh: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3)
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+      padding: 0 16px 40px
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 320px;
+      background: radial-gradient(60% 100% at 50% 0, var(--accsoft), transparent);
+      pointer-events: none;
+      z-index: -1
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+      padding-top: 24px
+    }
+
+    body[data-page=home] main {
+      max-width: 1000px
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 0 8px
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff;
+      box-shadow: var(--sh)
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -.02em;
+      line-height: 1.2
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--acc), var(--acc2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    header p {
+      margin: 8px auto 0;
+      color: var(--mute);
+      max-width: 560px
+    }
+
+    .card {
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--sh)
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--mute);
+      font-weight: 600
+    }
+
+    #drop,
+    #vdrop {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      cursor: pointer;
+      transition: .15s;
+      background: var(--bg)
+    }
+
+    #drop:hover,
+    #drop.over,
+    #drop:focus-visible,
+    #vdrop:hover,
+    #vdrop.over,
+    #vdrop:focus-visible {
+      border-color: var(--acc);
+      background: var(--accsoft);
+      outline: none
+    }
+
+    #drop .ic,
+    #vdrop .ic {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accsoft);
+      color: var(--acc);
+      display: grid;
+      place-items: center
+    }
+
+    #drop b,
+    #vdrop b {
+      display: block;
+      word-break: break-word
+    }
+
+    #drop small,
+    #vdrop small {
+      color: var(--mute)
+    }
+
+    .models {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px
+    }
+
+    .mc {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--surf);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font: inherit;
+      position: relative;
+      transition: .15s
+    }
+
+    .mc:hover {
+      border-color: var(--acc)
+    }
+
+    .mc.on {
+      border-color: var(--acc);
+      background: var(--accsoft);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent)
+    }
+
+    .mc b {
+      display: block
+    }
+
+    .mc small {
+      color: var(--mute);
+      display: block;
+      margin-top: 2px
+    }
+
+    .tag {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      background: linear-gradient(90deg, var(--acc), var(--acc2));
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px
+    }
+
+    label {
+      color: var(--mute);
+      font-size: .9rem
+    }
+
+    select,
+    button {
+      font: inherit;
+      color: var(--ink)
+    }
+
+    select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surf)
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      font-weight: 500
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--acc)
+    }
+
+    #go,
+    #vgo,
+    #trGo {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      box-shadow: var(--sh)
+    }
+
+    #go:hover:not(:disabled),
+    #vgo:hover:not(:disabled),
+    #trGo:hover:not(:disabled) {
+      filter: brightness(1.08)
+    }
+
+    #prog {
+      display: grid;
+      gap: 10px
+    }
+
+    #status {
+      font-weight: 500;
+      min-height: 1.5em
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+      border: 0;
+      border-radius: 99px;
+      overflow: hidden;
+      appearance: none;
+      display: none
+    }
+
+    progress::-webkit-progress-bar {
+      background: var(--line)
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, var(--acc), var(--acc2));
+      transition: width .3s
+    }
+
+    progress::-moz-progress-bar {
+      background: var(--acc)
+    }
+
+    #stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    #stats span {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 2px 12px;
+      font-size: .82rem;
+      color: var(--mute)
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap
+    }
+
+    .tabs button {
+      border: 0;
+      background: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      color: var(--mute);
+      font-weight: 500
+    }
+
+    .tabs button[aria-selected=true] {
+      background: var(--surf);
+      color: var(--acc);
+      box-shadow: var(--sh)
+    }
+
+    #hint {
+      color: var(--mute);
+      font-size: .85rem;
+      margin: 10px 0 0
+    }
+
+    #out {
+      width: 100%;
+      min-height: 320px;
+      margin-top: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.7;
+      resize: vertical
+    }
+
+    #out.mono {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .9rem
+    }
+
+    .spacer {
+      flex: 1
+    }
+
+    footer {
+      color: var(--mute);
+      font-size: .82rem;
+      text-align: center
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap
+    }
+
+    .nav a {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      color: var(--mute);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .92rem
+    }
+
+    .nav a:hover {
+      border-color: var(--acc);
+      color: var(--ink)
+    }
+
+    .nav a[aria-current=page] {
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff;
+      border-color: transparent
+    }
+
+    body[data-page=extract] .pt,
+    body[data-page=about] .pt,
+    body[data-page=pricing] .pt,
+    body[data-page=history] .pt,
+    body[data-page=home] .pt,
+    body[data-page=translate] .pt,
+    body[data-page=home] header,
+    body:not([data-page=extract]) .pv,
+    body:not([data-page=about]) .pa,
+    body:not([data-page=home]) .ph,
+    body:not([data-page=translate]) .ptr,
+    body:not([data-page=pricing]) .ppr,
+    body:not([data-page=history]) .phi {
+      display: none !important
+    }
+
+    .pa {
+      display: grid;
+      gap: 16px
+    }
+
+    .pa h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem
+    }
+
+    .pa p,
+    .pa li {
+      color: var(--mute);
+      margin: 6px 0
+    }
+
+    .pa ol,
+    .pa ul {
+      padding-left: 20px;
+      margin: 6px 0
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px
+    }
+
+    .steps div {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .steps b {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff;
+      font-size: .85rem;
+      margin-bottom: 6px
+    }
+
+    .steps p {
+      margin: 0
+    }
+
+    .tw {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 560px;
+      font-size: .9rem
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top
+    }
+
+    th {
+      color: var(--mute);
+      font-weight: 600;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    td:first-child {
+      font-weight: 600
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 2px 14px
+    }
+
+    details+details {
+      margin-top: 8px
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 12px 0
+    }
+
+    details[open] summary {
+      color: var(--acc)
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .cta a {
+      text-decoration: none
+    }
+
+    .pv {
+      display: grid;
+      gap: 16px
+    }
+
+    a.btn {
+      text-decoration: none;
+      display: inline-block
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 4px
+    }
+
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -16px;
+      padding: 10px 16px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bar-in {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -.01em
+    }
+
+    .mk {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff
+    }
+
+    .ph {
+      display: grid;
+      gap: 56px;
+      padding-bottom: 16px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 24px 0 0
+    }
+
+    @media(max-width:780px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accsoft);
+      color: var(--acc);
+      border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: .82rem;
+      font-weight: 600
+    }
+
+    .big {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      margin: 16px 0 14px
+    }
+
+    .lead {
+      color: var(--mute);
+      font-size: 1.1rem;
+      margin: 0 0 22px;
+      max-width: 520px
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff;
+      border-color: transparent;
+      padding: 12px 22px;
+      font-weight: 600;
+      box-shadow: var(--sh)
+    }
+
+    .btn.lg {
+      padding: 12px 22px
+    }
+
+    .hero .cta {
+      margin: 0
+    }
+
+    .ticks {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      padding: 0;
+      margin: 20px 0 0;
+      color: var(--mute);
+      font-size: .9rem
+    }
+
+    .ticks li::before {
+      content: "\2713";
+      color: var(--ok);
+      font-weight: 700;
+      margin-right: 6px
+    }
+
+    .mock {
+      padding: 0;
+      overflow: hidden
+    }
+
+    .mock-h {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg)
+    }
+
+    .mock-h i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line)
+    }
+
+    .mock-h span {
+      margin-left: 8px;
+      font-size: .82rem;
+      color: var(--mute)
+    }
+
+    .mock-h em {
+      margin-left: auto;
+      font-style: normal;
+      font-size: .72rem;
+      background: var(--accsoft);
+      color: var(--acc);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-weight: 600
+    }
+
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 64px;
+      padding: 0 16px
+    }
+
+    .wave b {
+      flex: 1;
+      border-radius: 3px;
+      background: linear-gradient(var(--acc), var(--acc2));
+      height: var(--h);
+      animation: pulse 1.6s ease-in-out infinite;
+      animation-delay: var(--d)
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scaleY(.45)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .wave b {
+        animation: none
+      }
+    }
+
+    .lines {
+      padding: 4px 16px 18px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .84rem;
+      display: grid;
+      gap: 8px
+    }
+
+    .lines span {
+      color: var(--acc);
+      margin-right: 8px
+    }
+
+    .lines p {
+      margin: 0;
+      color: var(--ink)
+    }
+
+    .lines p:nth-child(n+3) {
+      opacity: .6
+    }
+
+    .sec {
+      font-size: 1.6rem;
+      letter-spacing: -.02em;
+      margin: 0 0 6px;
+      text-align: center
+    }
+
+    .secp {
+      color: var(--mute);
+      margin: 0 auto 24px;
+      text-align: center;
+      max-width: 560px
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px
+    }
+
+    .ico {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accsoft);
+      color: var(--acc);
+      margin-bottom: 12px
+    }
+
+    .tool,
+    .feat {
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--sh);
+      color: var(--ink);
+      text-decoration: none;
+      display: block;
+      transition: .15s
+    }
+
+    .tool:hover {
+      border-color: var(--acc);
+      transform: translateY(-2px)
+    }
+
+    .tool b,
+    .feat b {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px
+    }
+
+    .tool p,
+    .feat p {
+      margin: 0;
+      color: var(--mute)
+    }
+
+    .tool u {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--acc);
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .trust {
+      text-align: center;
+      color: var(--mute);
+      font-size: .9rem;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surf)
+    }
+
+    .trust b {
+      color: var(--ink);
+      margin: 0 8px;
+      white-space: nowrap
+    }
+
+    .banner {
+      text-align: center;
+      border-radius: 20px;
+      padding: 44px 20px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      box-shadow: var(--sh)
+    }
+
+    .banner h2 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      letter-spacing: -.02em
+    }
+
+    .banner p {
+      margin: 0 0 20px;
+      opacity: .9
+    }
+
+    .banner .btn {
+      background: #fff;
+      color: #4f46e5;
+      border: 0;
+      font-weight: 700
+    }
+
+    .faqw {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .faqw p {
+      color: var(--mute)
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 24px;
+      text-align: left;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      margin-top: 20px;
+      font-size: .9rem
+    }
+
+    @media(max-width:700px) {
+      .foot {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .foot h4 {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--mute)
+    }
+
+    .foot a {
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 3px 0
+    }
+
+    .foot a:hover {
+      color: var(--acc)
+    }
+
+    .foot a.brand {
+      display: flex;
+      padding: 0
+    }
+
+    .foot p {
+      margin: 8px 0 0;
+      color: var(--mute)
+    }
+
+    .foot .legal {
+      grid-column: 1/-1;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      font-size: .82rem;
+      color: var(--mute)
+    }
+
+    .ptr {
+      display: grid;
+      gap: 16px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 230px;
+      overflow: auto;
+      padding: 2px;
+      margin-top: 12px
+    }
+
+    .chip {
+      cursor: pointer
+    }
+
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .chip span {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      color: var(--ink);
+      font-size: .88rem;
+      transition: .12s
+    }
+
+    .chip:hover span {
+      border-color: var(--acc)
+    }
+
+    .chip input:checked+span {
+      background: var(--accsoft);
+      border-color: var(--acc);
+      color: var(--acc);
+      font-weight: 600
+    }
+
+    .chip input:focus-visible+span {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .sm {
+      padding: 5px 12px;
+      font-size: .85rem;
+      border-radius: 99px
+    }
+
+    textarea.in {
+      width: 100%;
+      min-height: 200px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.6;
+      resize: vertical
+    }
+
+    input[type=search] {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      color: var(--ink);
+      font: inherit;
+      min-width: 200px
+    }
+
+    .acct {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative
+    }
+
+    .uchip {
+      font-size: .78rem;
+      color: var(--mute);
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 3px 10px;
+      white-space: nowrap
+    }
+
+    .uchip.low {
+      color: #b45309;
+      border-color: #f59e0b
+    }
+
+    .av {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      margin-right: 6px;
+      background: var(--accsoft)
+    }
+
+    .menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 220px;
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--sh);
+      z-index: 30
+    }
+
+    .menu[hidden] {
+      display: none
+    }
+
+    .menu b {
+      display: block
+    }
+
+    .menu small {
+      color: var(--mute);
+      display: block;
+      margin-bottom: 10px;
+      word-break: break-all
+    }
+
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      background: var(--surf);
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+      text-align: center
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 14, 25, .55);
+      backdrop-filter: blur(3px)
+    }
+
+    dialog .ico {
+      margin: 0 auto 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px
+    }
+
+    dialog h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      letter-spacing: -.01em
+    }
+
+    dialog p {
+      color: var(--mute);
+      margin: 6px 0
+    }
+
+    .perks {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+      text-align: left;
+      display: inline-block
+    }
+
+    .perks li {
+      padding: 3px 0
+    }
+
+    .perks li::before {
+      content: "\2713";
+      color: var(--ok);
+      font-weight: 700;
+      margin-right: 8px
+    }
+
+    #gBtn {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 6px;
+      min-height: 44px
+    }
+
+    .fine {
+      font-size: .82rem
+    }
+
+    .x {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      border: 0;
+      background: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--mute)
+    }
+
+    .linkbtn {
+      border: 0;
+      background: none;
+      color: var(--mute);
+      text-decoration: underline;
+      padding: 8px;
+      margin-top: 4px
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 60;
+      max-width: 90%;
+      text-align: center
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%)
+    }
+
+    .ppr,
+    .phi {
+      display: grid;
+      gap: 16px
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: stretch
+    }
+
+    .plan {
+      position: relative;
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column
+    }
+
+    .plan.hot {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent), var(--sh)
+    }
+
+    .plan h3 {
+      margin: 0;
+      font-size: 1.1rem
+    }
+
+    .plan .price {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin: 8px 0 0
+    }
+
+    .plan .sub {
+      color: var(--mute);
+      margin: 0 0 6px;
+      font-size: .9rem
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 20px;
+      flex: 1
+    }
+
+    .plan li {
+      padding: 5px 0;
+      color: var(--ink)
+    }
+
+    .plan li::before {
+      content: "\2713";
+      color: var(--ok);
+      font-weight: 700;
+      margin-right: 8px
+    }
+
+    .plan.soon li {
+      color: var(--mute)
+    }
+
+    .plan.soon li::before {
+      content: "\25CB";
+      color: var(--mute)
+    }
+
+    .plan .btn {
+      width: 100%;
+      text-align: center
+    }
+
+    .hl {
+      display: grid;
+      gap: 10px
+    }
+
+    .hi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+      display: grid;
+      gap: 8px
+    }
+
+    .hi b {
+      word-break: break-word
+    }
+
+    .hi small {
+      color: var(--mute)
+    }
+
+    .hi .row {
+      margin-top: 0
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 1px 9px;
+      border-radius: 99px;
+      background: var(--accsoft);
+      color: var(--acc);
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .hi pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font: inherit;
+      color: var(--mute);
+      max-height: 160px;
+      overflow: auto
+    }
+
+    #invite {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 55;
+      max-width: 320px;
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .25)
+    }
+
+    #invite[hidden] {
+      display: none
+    }
+
+    #invite p {
+      margin: 4px 0 10px;
+      color: var(--mute);
+      font-size: .9rem
+    }
+
+    body[data-page=privacy] .pt,
+    body[data-page=terms] .pt,
+    body[data-page=contact] .pt {
+      display: none !important
+    }
+
+    .pg {
+      display: none;
+      gap: 16px
+    }
+
+    body[data-page=privacy] .pg[data-for=privacy],
+    body[data-page=terms] .pg[data-for=terms],
+    body[data-page=contact] .pg[data-for=contact] {
+      display: grid
+    }
+
+    .doc h3 {
+      margin: 26px 0 6px;
+      font-size: 1.1rem
+    }
+
+    .doc h3:first-of-type {
+      margin-top: 8px
+    }
+
+    .doc p,
+    .doc li {
+      color: var(--mute);
+      margin: 6px 0
+    }
+
+    .doc ul {
+      padding-left: 20px;
+      margin: 6px 0
+    }
+
+    .doc a,
+    .lnk {
+      color: var(--acc)
+    }
+
+    .doc .meta {
+      font-size: .88rem
+    }
+
+    .setup {
+      border: 1px solid #f59e0b;
+      background: color-mix(in srgb, #f59e0b 12%, var(--surf));
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: .9rem
+    }
+
+    .setup[hidden] {
+      display: none
+    }
+
+    .cgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 12px
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      width: 100%
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical
+    }
+  .brandlogo{height:32px;width:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme:dark){.brandlogo{filter:brightness(1.4) saturate(1.1)}}
+
+    /* ===== responsive layout, any screen size ===== */
+    img { max-width: 100%; }
+    main>*, .ph>*, .pa>*, .ppr>*, .phi>*, .ptr>*, .pv>*, .pg>*, .hero>*, .cgrid>*, .foot>*, .plans>*, .grid3>* { min-width: 0; }
+    .models { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+    .plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .grid3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .cgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    h1 { font-size: clamp(1.6rem, 5.5vw, 2rem); }
+    .big { font-size: clamp(2rem, 7vw, 3.3rem); }
+    dialog { max-height: calc(100dvh - 32px); overflow: auto; }
+    .menu-btn { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surf); color: var(--ink); place-items: center; padding: 0; }
+    .nav-usage { display: none; }
+    .nav a { white-space: nowrap; }
+    @media (min-width: 1200px) { main { max-width: 900px; } body[data-page=home] main { max-width: 1100px; } .bar-in { max-width: 1100px; } }
+    @media (min-width: 1500px) { body { font-size: 16px; } }
+    @media (max-width: 960px) {
+      .bar-in { flex-wrap: nowrap; }
+      .brand { order: 1; }
+      .acct { margin-left: auto; order: 2; }
+      .acct .uchip { display: none; }
+      .menu-btn { display: grid; order: 3; }
+      .nav { display: none; order: 4; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 2px; padding: 10px 16px 14px; background: var(--surf); border-bottom: 1px solid var(--line); box-shadow: var(--sh); max-height: calc(100dvh - 70px); overflow: auto; }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 16px; border-radius: 12px; font-size: 1rem; }
+      .nav-usage { display: block; padding: 8px 16px 0; color: var(--mute); font-size: .85rem; }
+    }
+    @media (max-width: 700px) {
+      body { padding: 0 14px 32px; }
+      .bar { margin: 0 -14px; padding: 8px 14px; }
+      .nav { padding-left: 14px; padding-right: 14px; }
+      main { padding-top: 16px; gap: 14px; }
+      .card { padding: 16px; border-radius: 14px; }
+      #drop, #vdrop { padding: 16px; gap: 12px; }
+      .hero { padding-top: 8px; gap: 24px; }
+      .ph { gap: 40px; }
+      .banner { padding: 32px 16px; }
+      textarea.in, #out { min-height: 220px; }
+      input, select, textarea { font-size: 16px; }
+      .tabs { width: 100%; }
+      .tabs button { flex: 1; padding: 8px 6px; }
+      .row { gap: 10px; }
+      .plan { padding: 20px; }
+      #invite { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+      dialog { padding: 22px 18px; }
+      .menu { right: -8px; }
+    }
+    @media (max-width: 480px) { .foot { grid-template-columns: 1fr; } .hero .cta .btn { flex: 1 1 100%; text-align: center; } }
+    @media (pointer: coarse) { .btn, select, button, input[type=search] { min-height: 44px; } .chip span { padding: 9px 14px; } }
+    @media (max-height: 520px) and (orientation: landscape) { .bar { position: static; } }
+      a.btn { color: var(--ink); }
+    @media (max-width: 960px) { .nav a { border-color: transparent; background: transparent; } .nav a[aria-current] { background: linear-gradient(135deg, var(--acc), var(--acc2)); } .nav a:not([aria-current]):hover { background: var(--accsoft); } }
+</style>
+</head>
+
+<body data-page="home">
+  <div class="bar">
+    <div class="bar-in">
+      <a class="brand" href="/"><img class="brandlogo" src="rxkma-logo.png" alt="RXKMA" width="56" height="32"><span class="brandname sr">RXKMA</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/audio-to-text">Audio to Text</a><a
+          href="/video-to-text">Video to Text</a><a href="/video-to-audio">Video to Audio</a><a href="/translate">Translate</a><a
+          href="/pricing">Pricing</a><a href="/about">About &amp; Help</a><div class="nav-usage" id="navUsage"></div></nav>
+      <div class="acct"><span class="uchip" id="usage"></span><button class="btn sm" id="authBtn">Sign in</button>
+        <div class="menu" id="menu" hidden><b id="mName"></b><small id="mMail"></small><a class="btn sm" href="/history"
+            style="margin-right:6px">My history</a><button class="btn sm" id="signOut">Sign out</button></div>
+      </div>
+    </div>
+  </div>
+  <dialog id="authDlg" aria-labelledby="authTitle">
+    <button class="x" id="authX" aria-label="Close">&times;</button>
+    <i class="ico" data-i="lock"></i>
+    <h3 id="authTitle">Sign in</h3>
+    <p id="authMsg"></p>
+    <ul class="perks">
+      <li>No daily limit on conversions</li>
+      <li>Longer audio and larger files</li>
+      <li>Translate into more languages at once</li>
+    </ul>
+    <div id="gBtn"></div>
+    <button class="btn primary" id="altBtn" hidden style="width:100%;margin:6px 0"></button>
+    <button class="btn" id="demoBtn" hidden>Continue with a demo account (testing only)</button>
+    <p class="fine" id="authNote"></p>
+    <p class="fine">By signing in you agree to the <a class="lnk" href="terms.html">Terms</a> and <a class="lnk"
+        href="privacy.html">Privacy Policy</a>.</p>
+    <button class="linkbtn" id="later">Maybe later</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="invite" hidden><b>Enjoying it?</b>
+    <p>Sign in with Google to remove the daily limits. It is free and optional.</p><button class="btn sm primary"
+      id="invYes">Sign in</button> <button class="linkbtn" id="invNo">Not now</button>
+  </div>
+  <main>
+    <header>
+      <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v12M8 7v4M16 7v4M4 10v2M20 10v2M8 19h8" />
+        </svg></div>
+      <h1 id="h1">MP3 to <span>Text</span></h1>
+      <p id="hsub"></p>
+    </header>
+
+    <section class="card pt">
+      <h2 id="h2a">1 &middot; Add your audio</h2>
+      <div id="drop" tabindex="0" role="button" aria-label="Choose an audio file">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
+          </svg></div>
+        <div><b id="fname">Choose or drop an audio file</b><small id="fsub">MP3, WAV, M4A, OGG, FLAC and more</small>
+        </div>
+        <input id="file" type="file" accept="audio/*,.mp3" hidden>
+      </div>
+    </section>
+
+    <section class="card pt">
+      <h2>2 &middot; Choose quality and language</h2>
+      <select id="model" hidden>
+        <option value="onnx-community/whisper-large-v3-turbo">Turbo GPU</option>
+        <option value="onnx-community/whisper-small">Small GPU</option>
+        <option value="Xenova/whisper-base" selected>CPU base</option>
+        <option value="Xenova/whisper-tiny">CPU tiny</option>
+      </select>
+      <div class="models" id="cards">
+        <button class="mc" data-m="onnx-community/whisper-large-v3-turbo"><span class="tag">Recommended</span><b>Turbo
+            &middot; GPU</b><small>Best accuracy, very fast &middot; 1.6 GB &middot; needs WebGPU</small></button>
+        <button class="mc" data-m="onnx-community/whisper-small"><b>Small &middot; GPU</b><small>Good accuracy, fast
+            &middot; 250 MB &middot; needs WebGPU</small></button>
+        <button class="mc" data-m="Xenova/whisper-base"><b>Base &middot; CPU</b><small>Works everywhere, slow &middot;
+            75 MB</small></button>
+        <button class="mc" data-m="Xenova/whisper-tiny"><b>Tiny &middot; CPU</b><small>Lowest accuracy &middot; 40
+            MB</small></button>
+      </div>
+      <div class="row">
+        <label for="lang">Language</label>
+        <select id="lang">
+          <option value="english" selected>English</option>
+          <option value="">Auto-detect</option>
+          <option value="hindi">Hindi</option>
+          <option value="kannada">Kannada</option>
+          <option value="tamil">Tamil</option>
+          <option value="telugu">Telugu</option>
+          <option value="spanish">Spanish</option>
+          <option value="french">French</option>
+          <option value="german">German</option>
+        </select>
+      </div>
+    </section>
+
+    <button id="go" class="pt" disabled>Convert to text</button>
+
+    <section class="card pt" id="prog" aria-live="polite">
+      <div id="status">Ready when you are.</div>
+      <progress id="bar" max="100" value="0"></progress>
+      <div id="stats"></div>
+      <div><button id="stop" class="btn" style="display:none">Stop</button></div>
+    </section>
+
+    <section class="card pt">
+      <h2>3 &middot; Your result</h2>
+      <div class="row" style="margin-top:0">
+        <div class="tabs" role="tablist">
+          <button role="tab" data-fmt="plain" aria-selected="true">Transcript</button>
+          <button role="tab" data-fmt="script" aria-selected="false">Script</button>
+          <button role="tab" data-fmt="srt" aria-selected="false">Subtitles (SRT)</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="copy" class="btn" disabled>Copy</button>
+        <button id="save" class="btn" disabled>Download</button>
+      </div>
+      <p id="hint">Transcript: clean paragraphs of text.</p>
+      <textarea id="out" placeholder="Your result will appear here as it is transcribed" aria-label="Result"></textarea>
+    </section>
+
+    <div class="pv">
+      <section class="card">
+        <h2>1 &middot; Add your video</h2>
+        <div id="vdrop" tabindex="0" role="button" aria-label="Choose a video file">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="13" height="14" rx="2" />
+              <path d="M16 10l5-3v10l-5-3" />
+            </svg></div>
+          <div><b id="vname">Choose or drop a video file</b><small id="vsub">MP4, WebM, MOV and more. MP4 (H.264/AAC) or
+              WebM work best</small></div>
+          <input id="vfile" type="file" accept="video/*" hidden>
+        </div>
+      </section>
+      <section class="card">
+        <h2>2 &middot; Audio settings</h2>
+        <div class="row" style="margin-top:0">
+          <label for="vfmt">Format</label>
+          <select id="vfmt">
+            <option value="mp3">MP3 (small)</option>
+            <option value="wav">WAV (lossless, large)</option>
+          </select>
+          <label for="vkbps">MP3 quality</label>
+          <select id="vkbps">
+            <option value="128" selected>128 kbps</option>
+            <option value="192">192 kbps</option>
+            <option value="320">320 kbps</option>
+          </select>
+          <label for="vch">Channels</label>
+          <select id="vch">
+            <option value="2">Stereo</option>
+            <option value="1">Mono (half the size)</option>
+          </select>
+        </div>
+      </section>
+      <button id="vgo" disabled>Extract audio</button>
+      <section class="card" id="vprog">
+        <div id="vstatus">Ready when you are.</div>
+        <progress id="vbar" max="100" value="0"></progress>
+        <div id="vresult" style="display:none;margin-top:12px">
+          <audio id="vplayer" controls></audio>
+          <div class="row"><span id="vinfo" style="color:var(--mute)"></span><span class="spacer"></span><a id="vdl"
+              class="btn">Download audio</a></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="pg" data-for="contact">
+      <div class="setup" hidden><strong>Setup needed:</strong> replace the placeholder details in
+        <code>site-config.js</code> before you publish this page.
+      </div>
+      <div class="cgrid">
+        <section class="card">
+          <h2>Email us</h2>
+          <p style="margin-top:0">The quickest way to reach us is by email. We aim to reply within <span
+              data-site="reply"></span>.</p>
+          <p style="font-size:1.1rem"><a class="lnk" data-site="mail"></a></p>
+          <div class="row"><button class="btn sm" id="cCopy">Copy address</button></div>
+          <h2 style="margin-top:22px">Before you write</h2>
+          <ul class="doc" style="padding-left:18px;margin:0;color:var(--mute)">
+            <li>Most questions are answered on <a class="lnk" href="/about">About &amp; Help</a>.</li>
+            <li>Limits and plans are explained on <a class="lnk" href="/pricing">Pricing</a>.</li>
+            <li>For a bug, tell us the page, the browser and what you expected to happen.</li>
+            <li>For privacy requests, choose "Privacy request" in the form.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Send a message</h2>
+          <div class="field"><label for="cName">Your name</label><input id="cName" autocomplete="name"></div>
+          <div class="field"><label for="cMail">Your email</label><input id="cMail" type="email" autocomplete="email">
+          </div>
+          <div class="field"><label for="cTopic">Topic</label>
+            <select id="cTopic">
+              <option>Question</option>
+              <option>Bug report</option>
+              <option>Feature idea</option>
+              <option>Privacy request</option>
+              <option>Business or Pro plan</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="cMsg">Message</label><textarea id="cMsg"></textarea></div>
+          <button class="btn primary" id="cSend" style="width:100%">Write the email</button>
+          <p class="fine" style="color:var(--mute);margin:10px 0 0">This opens your email app with the message filled
+            in, and nothing is sent until you press Send there. For bug reports, your browser type is added to help us
+            fix the problem.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="ppr">
+      <section>
+        <div class="plans" id="plans"></div>
+      </section>
+      <section class="card">
+        <h2>Compare in detail</h2>
+        <div class="tw">
+          <table id="limTbl2"></table>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Pricing questions</h2>
+        <details open>
+          <summary>Do I need an account to use it?</summary>
+          <p style="color:var(--mute)">No. Every tool works without an account, within the guest limits. A free Google
+            sign-in removes them.</p>
+        </details>
+        <details>
+          <summary>Is Pro available yet?</summary>
+          <p style="color:var(--mute)">Not yet. The features listed under Pro are planned and may change. Everything you
+            can use today is free.</p>
+        </details>
+        <details>
+          <summary>Are my files uploaded when I sign in?</summary>
+          <p style="color:var(--mute)">No. Files are still processed on your own device. Signing in only shows your name
+            and removes the limits.</p>
+        </details>
+      </section>
+    </div>
+
+    <div class="phi">
+      <section class="card">
+        <div class="row" style="margin-top:0">
+          <h2 style="margin:0">Saved on this device</h2><span class="spacer"></span><button class="btn sm"
+            id="histClear">Clear all</button>
+        </div>
+        <p style="color:var(--mute);font-size:.88rem">Your latest 10 transcripts and translations are kept in this
+          browser only. They are not sent anywhere or synced to other devices, and clearing your browser data removes
+          them.</p>
+        <div class="hl" id="histList"></div>
+      </section>
+    </div>
+
+    <div class="ptr">
+      <section class="card">
+        <h2>1 &middot; Add your text</h2>
+        <textarea id="trIn" class="in"
+          placeholder="Paste text, a timestamped script, or subtitles (SRT or VTT) here. Large amounts are fine."
+          aria-label="Text to translate"></textarea>
+        <div class="row">
+          <button class="btn" id="trOpen">Open a file</button>
+          <button class="btn" id="trUse">Use my latest transcript</button>
+          <button class="btn" id="trClear">Clear</button>
+          <input id="trFile" type="file" accept=".txt,.srt,.vtt,text/plain" hidden>
+          <span class="spacer"></span>
+          <span id="trInfo" style="color:var(--mute);font-size:.88rem"></span>
+        </div>
+        <div class="row">
+          <label for="trSrc">This text is written in</label>
+          <select id="trSrc"></select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2 &middot; Translate into</h2>
+        <div class="row" style="margin-top:0">
+          <input type="search" id="trSearch" placeholder="Search languages" aria-label="Search languages">
+          <button class="btn sm" data-preset="indian">+ Indian languages</button>
+          <button class="btn sm" data-preset="europe">+ European</button>
+          <button class="btn sm" data-preset="asia">+ East &amp; Southeast Asia</button>
+          <button class="btn sm" data-preset="clear">Clear all</button>
+        </div>
+        <div class="chips" id="trLangs"></div>
+        <p id="trCount" style="color:var(--mute);margin:12px 0 0;font-size:.9rem"></p>
+      </section>
+
+      <button id="trGo" class="goBtn">Translate</button>
+
+      <section class="card" id="trProg">
+        <div id="trStatus">Ready when you are.</div>
+        <progress id="trBar" max="100" value="0"></progress>
+        <div id="trStats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        <div><button id="trStop" class="btn" style="display:none">Stop</button></div>
+      </section>
+
+      <section class="card" id="trRes" style="display:none">
+        <h2>3 &middot; Your translations</h2>
+        <div class="row" style="margin-top:0">
+          <div class="tabs" id="trTabs" role="tablist"></div>
+          <span class="spacer"></span>
+          <button id="trCopy" class="btn">Copy</button>
+          <button id="trSave" class="btn">Download</button>
+          <button id="trZip" class="btn">Download all (ZIP)</button>
+        </div>
+        <textarea id="trOut" class="in" style="margin-top:12px" aria-label="Translation"></textarea>
+      </section>
+    </div>
+
+    <div class="ph">
+      <section class="hero">
+        <div>
+          <span class="pill">Free to try &middot; Runs in your browser</span>
+          <h1 class="big">Turn speech into text, <span>privately</span>.</h1>
+          <p class="lead">Transcribe audio and video, pull the sound out of any video, export clean text, timestamped
+            scripts or subtitles, and translate them into many languages at once. Your files never leave your device.
+          </p>
+          <div class="cta"><a class="btn primary" href="/audio-to-text">Start transcribing</a><a class="btn lg"
+              href="/about">How it works</a></div>
+          <ul class="ticks">
+            <li>No upload</li>
+            <li>No sign-up to try</li>
+            <li>Unlimited when signed in</li>
+          </ul>
+        </div>
+        <div class="card mock" aria-hidden="true">
+          <div class="mock-h"><i></i><i></i><i></i><span>interview.mp3</span><em>Script</em></div>
+          <div class="wave" id="wave"></div>
+          <div class="lines">
+            <p><span>[00:00]</span>Welcome back to the show. Today we are talking about how teams work together.</p>
+            <p><span>[00:07]</span>Thanks for having me. It is great to be here.</p>
+            <p><span>[00:13]</span>Let us start at the beginning. How did it all begin?</p>
+            <p><span>[00:19]</span>It started with a very small idea and a lot of coffee.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Four tools, one place</h2>
+        <p class="secp">Pick what you need. Each tool works right in your browser.</p>
+        <div class="grid3">
+          <a class="tool" href="/audio-to-text"><i class="ico" data-i="mic"></i><b>Audio to Text</b>
+            <p>Turn MP3, WAV, M4A and more into a transcript, script or subtitles.</p><u>Open tool &rarr;</u>
+          </a>
+          <a class="tool" href="/video-to-text"><i class="ico" data-i="film"></i><b>Video to Text</b>
+            <p>Transcribe the speech in any video without extracting the audio first.</p><u>Open tool &rarr;</u>
+          </a>
+          <a class="tool" href="/video-to-audio"><i class="ico" data-i="wave"></i><b>Video to Audio</b>
+            <p>Save the soundtrack of a video as an MP3 or WAV file.</p><u>Open tool &rarr;</u>
+          </a>
+          <a class="tool" href="/translate"><i class="ico" data-i="trans"></i><b>Translate</b>
+            <p>Translate text, scripts and subtitles into many languages at once.</p><u>Open tool &rarr;</u>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Why people choose it</h2>
+        <p class="secp">Built to be simple, fast and respectful of your files.</p>
+        <div class="grid3">
+          <div class="feat"><i class="ico" data-i="lock"></i><b>Private by design</b>
+            <p>Your audio and video are processed on your own computer. Nothing is uploaded to a server.</p>
+          </div>
+          <div class="feat"><i class="ico" data-i="inf"></i><b>Free, then unlimited</b>
+            <p>Try it without an account. Sign in with Google to remove the daily and size limits.</p>
+          </div>
+          <div class="feat"><i class="ico" data-i="bolt"></i><b>Fast with your GPU</b>
+            <p>Use your graphics card for far quicker results, or choose a CPU option on older computers.</p>
+          </div>
+          <div class="feat"><i class="ico" data-i="doc"></i><b>Three output formats</b>
+            <p>Clean paragraphs, a timestamped script, or an SRT subtitle file for video editors.</p>
+          </div>
+          <div class="feat"><i class="ico" data-i="globe"></i><b>Many languages</b>
+            <p>Choose your language for the best accuracy, or let the model detect it for you.</p>
+          </div>
+          <div class="feat"><i class="ico" data-i="check"></i><b>Accuracy you control</b>
+            <p>Pick from four quality levels, from a quick test to the best available accuracy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">How it works</h2>
+        <p class="secp">Three steps, no technical knowledge needed.</p>
+        <div class="steps">
+          <div><b>1</b>
+            <p><strong>Add your file.</strong> Drop in audio or video from your computer.</p>
+          </div>
+          <div><b>2</b>
+            <p><strong>Choose quality and language.</strong> The recommended option is already selected.</p>
+          </div>
+          <div><b>3</b>
+            <p><strong>Copy or download.</strong> Watch the text appear, then save it in the format you need.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust">Built on open technology: <b>OpenAI Whisper</b> <b>Transformers.js</b> <b>WebGPU</b>
+      </section>
+
+      <section class="faqw">
+        <h2 class="sec">Quick answers</h2>
+        <p class="secp">More details are on the <a href="/about" style="color:var(--acc)">About &amp; Help</a> page.</p>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. You can try every tool for free without an account, within a daily limit. Signing in with Google
+            removes the limits. There is no hidden cost, and the work is done by your own computer.</p>
+        </details>
+        <details>
+          <summary>Are my files uploaded?</summary>
+          <p>No. Your files stay on your device. Only the speech model and a few program parts are downloaded from the
+            internet, once.</p>
+        </details>
+        <details>
+          <summary>Which quality should I pick?</summary>
+          <p>Keep the one selected for you. If you see a message that a GPU option is not available, choose a CPU
+            option.</p>
+        </details>
+      </section>
+
+      <section class="card doc" id="google-signin">
+      <h2>Signing in with Google (optional)</h2>
+      <p style="margin-top:0">You can use every tool without an account. If you choose <strong>Continue with Google</strong>, here is exactly what happens:</p>
+      <ul>
+        <li><strong>What we receive:</strong> your name, email address and profile picture, which are the standard Google sign-in details.</li>
+        <li><strong>Why:</strong> only to show that you are signed in, to lift the free-use limits, and to keep your history on your own device.</li>
+        <li><strong>What we never do:</strong> we do not access your Gmail, Google Drive, contacts or calendar, and we do not upload your audio, video or text.</li>
+        <li><strong>Where it stays:</strong> in your browser only. It is not sold or shared.</li>
+      </ul>
+      <p>Read the full <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+    </section>
+
+    <section class="banner">
+        <h2>Ready to try it?</h2>
+        <p>Drop in a file and get your text in minutes.</p>
+        <a class="btn lg" href="/audio-to-text">Start transcribing</a>
+      </section>
+    </div>
+
+    <div class="pa">
+      <section class="card">
+        <h2>Quick start</h2>
+        <div class="steps">
+          <div><b>1</b>
+            <p>Pick a page at the top: <strong>Audio to Text</strong>, <strong>Video to Text</strong> or <strong>Video
+                to Audio</strong>.</p>
+          </div>
+          <div><b>2</b>
+            <p>Choose your file, then pick a quality. If you are unsure, keep the one already selected.</p>
+          </div>
+          <div><b>3</b>
+            <p>Press the big button and wait. Your text appears bit by bit. Then copy it or download it.</p>
+          </div>
+        </div>
+        <div class="cta"><a class="btn" href="/audio-to-text">Audio to Text</a><a class="btn" href="/video-to-text">Video to Text</a><a
+            class="btn" href="/video-to-audio">Video to Audio</a></div>
+      </section>
+
+      <section class="card">
+        <h2>Which quality should I choose?</h2>
+        <p style="margin-top:0">The quality choice decides which "listening brain" turns speech into words. A bigger
+          brain makes fewer mistakes but needs more power. The two <strong>GPU</strong> choices use your graphics card,
+          which is much faster. The two <strong>CPU</strong> choices use your normal processor, which works on almost
+          any computer but is slower.</p>
+        <div class="tw">
+          <table>
+            <tr>
+              <th>Choice</th>
+              <th>Accuracy</th>
+              <th>Speed</th>
+              <th>Download</th>
+              <th>Best for</th>
+            </tr>
+            <tr>
+              <td>Turbo &middot; GPU</td>
+              <td>Best</td>
+              <td>Very fast</td>
+              <td>about 1.6 GB, once</td>
+              <td>Long files and anything important. Needs a computer with a modern graphics card and a recent Chrome or
+                Edge.</td>
+            </tr>
+            <tr>
+              <td>Small &middot; GPU</td>
+              <td>Good</td>
+              <td>Fast</td>
+              <td>about 250 MB, once</td>
+              <td>A lighter choice if Turbo is too heavy for your computer.</td>
+            </tr>
+            <tr>
+              <td>Base &middot; CPU</td>
+              <td>Okay</td>
+              <td>Slow</td>
+              <td>about 75 MB, once</td>
+              <td>Computers without a usable graphics card.</td>
+            </tr>
+            <tr>
+              <td>Tiny &middot; CPU</td>
+              <td>Lowest</td>
+              <td>Slow, a bit quicker than Base</td>
+              <td>about 40 MB, once</td>
+              <td>Quick tests only. It misspells names and can repeat itself.</td>
+            </tr>
+          </table>
+        </div>
+        <p>The page picks <strong>Turbo</strong> for you if your browser supports it. If you see a message saying a GPU
+          option is not available, choose a CPU option.</p>
+      </section>
+
+      <section class="card">
+        <h2>Free to try, unlimited when you sign in</h2>
+        <p style="margin-top:0">You can use every tool without an account. Signing in with Google is optional and
+          removes the limits below.</p>
+        <div class="tw">
+          <table id="limTbl"></table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Common questions</h2>
+
+        <details open>
+          <summary>What is the difference between Transcript, Script and Subtitles?</summary>
+          <p><strong>Transcript</strong> is plain text in neat paragraphs, good for reading or copying into a document.
+          </p>
+          <p><strong>Script</strong> puts each spoken passage on its own line with the time it starts, for example
+            <em>[01:23] Hello everyone</em>. Good for finding a moment in a long recording.
+          </p>
+          <p><strong>Subtitles (SRT)</strong> is a special file with start and end times that video players and editors
+            understand. Use it to add captions to a video. When you press Download on this tab, you get a <em>.srt</em>
+            file.</p>
+          <p>You can switch between these tabs at any time, even while it is still working.</p>
+        </details>
+
+        <details>
+          <summary>Is my file uploaded to someone's server?</summary>
+          <p>No. Your audio and video are processed inside your own browser and never sent anywhere. The only things
+            downloaded from the internet are the program parts and the speech model, which are the same for everyone.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why is the first run slow?</summary>
+          <p>The first time you use a quality option, the page downloads that model. After that your browser keeps a
+            copy, so the next run starts much faster. You need an internet connection for that first download.</p>
+        </details>
+
+        <details>
+          <summary>How long will it take?</summary>
+          <p>It depends on your computer and the quality you pick. GPU options can finish a long recording far faster
+            than its length. CPU options can take longer than the recording itself. While it works, the page shows how
+            much audio is done and how fast it is going compared to real time. A result of 2x means it handles one hour
+            of audio in about half an hour.</p>
+          <p>Keep the tab open and your computer awake until it finishes. The <strong>Stop</strong> button keeps
+            whatever is already done.</p>
+        </details>
+
+        <details>
+          <summary>What does the Language setting do?</summary>
+          <p>If you know the language, choose it. The result is usually more accurate and faster.
+            <strong>Auto-detect</strong> lets the model guess, which is handy for mixed or unknown languages but can be
+            wrong on short or noisy clips.
+          </p>
+        </details>
+
+        <details>
+          <summary>How can I get the most accurate text?</summary>
+          <ul>
+            <li>Use <strong>Turbo</strong> or <strong>Small</strong> on GPU if you can.</li>
+            <li>Pick the correct language instead of Auto-detect.</li>
+            <li>Use clear audio. Loud music, echo and people talking over each other cause mistakes.</li>
+            <li>Names, brands and unusual words are the hardest. Check them yourself afterwards.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>The text repeats the same words again and again. Why?</summary>
+          <p>This is a known problem with speech models, most common with the small CPU models on music, silence or
+            unclear speech. The page already tries to prevent it and fixes it automatically when it happens, but a
+            better quality option reduces it the most. If a section is still wrong, the model could not hear that part
+            clearly.</p>
+        </details>
+
+        <details>
+          <summary>What do the file types and limits mean?</summary>
+          <p><strong>Audio:</strong> MP3, WAV, M4A, OGG and FLAC work. MP3 files of any length are handled in small
+            pieces, so even multi-hour recordings are fine.</p>
+          <p><strong>Video:</strong> MP4 (H.264/AAC) and WebM work best. Some formats such as MKV are not readable by
+            browsers.</p>
+          <p>Very large videos are read into memory all at once, so files of several gigabytes can fail. For those, take
+            the audio out with the Video to Audio page or a desktop tool first, then use Audio to Text.</p>
+        </details>
+
+        <details>
+          <summary>Video to Audio: MP3 or WAV? Stereo or Mono?</summary>
+          <p><strong>MP3</strong> makes small files that work everywhere. Higher kbps means better sound and a bigger
+            file, and 128 kbps is fine for speech.</p>
+          <p><strong>WAV</strong> is full quality but very large, about 600 MB for an hour of stereo. Choose it only if
+            you need to edit the audio further.</p>
+          <p><strong>Mono</strong> halves the size and is perfect for speech. <strong>Stereo</strong> keeps left and
+            right channels, which matters for music.</p>
+        </details>
+
+        <details>
+          <summary>How does Translate work?</summary>
+          <p>Paste text or open a file (plain text, a timestamped script, or an SRT or VTT subtitle file). Pick the
+            language it is written in, tick as many target languages as you like, and press Translate. You get one
+            result per language, and you can download them one by one or all together in a ZIP.</p>
+          <p>Subtitle timings and script times are kept exactly as they were, and only the words are translated. The
+            first time, the page downloads a large translation model (about 1 GB), then your browser keeps it.
+            Everything is translated on your own device.</p>
+          <p>Machine translation is good for understanding and drafts, but it can make mistakes, especially with names,
+            jokes and technical words. Have a person check anything important. The translation model is released for
+            non-commercial use only, so check its licence before using it in a business.</p>
+        </details>
+
+        <details>
+          <summary>Something went wrong. What can I try?</summary>
+          <ul>
+            <li><strong>"Failed to fetch" or the model never loads:</strong> check your internet connection. Also open
+              the page as a normal file or website in Chrome or Edge, not inside a preview window.</li>
+            <li><strong>The page freezes for a while on a CPU option:</strong> this is normal. The page is busy
+              listening. Click <em>Wait</em> if the browser asks, and avoid closing the tab.</li>
+            <li><strong>"Could not decode this file":</strong> the file may be damaged, protected, or an unusual format.
+              Try opening it in a media player, or re-save it as MP3 (audio) or MP4 (video).</li>
+            <li><strong>A GPU option says it is unavailable:</strong> your browser or graphics card does not support it.
+              Update Chrome or Edge, or use a CPU option.</li>
+            <li><strong>GPU text looks like nonsense:</strong> some computers have trouble with GPU mode. Switch to
+              Small on GPU, or to a CPU option.</li>
+            <li><strong>Still stuck?</strong> Reload the page and try again with a short clip first.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Are there limits on length or characters?</summary>
+          <p>Guests (people who are not signed in) have the limits shown in the table above. Signed-in users have no
+            limits from this site. Your own computer's memory and patience are the only real limits then.</p>
+        </details>
+
+        <details>
+          <summary>Why should I sign in with Google?</summary>
+          <p>Signing in removes the daily limit, the file and text size limits, and the cap on how many languages you
+            can translate into at once. It is optional and free.</p>
+          <p>Signing in does not upload your files. Your name and email are kept only in your own browser to show that
+            you are signed in, and you can sign out at any time from the menu at the top right.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <div>
+        <a class="brand" href="/" style="padding:0"><img class="brandlogo" src="rxkma-logo.png" alt="RXKMA" width="56" height="32"><span class="brandname sr">RXKMA</span></a>
+        <p>Free audio and video transcription that runs privately on your own device.</p>
+      </div>
+      <div>
+        <h4>Tools</h4><a href="/audio-to-text">Audio to Text</a><a href="/video-to-text">Video to Text</a><a href="/video-to-audio">Video to
+          Audio</a><a href="/translate">Translate</a>
+      </div>
+      <div>
+        <h4>Help</h4><a href="/pricing">Pricing</a><a href="/about">About &amp; Help</a><a href="/about">Choosing a
+          quality</a><a href="/about">Troubleshooting</a>
+      </div>
+      <div>
+        <h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a
+          href="/contact">Contact</a>
+      </div>
+      <div class="legal">&copy; 2026 <span class="brandname">RXKMA</span>. Your files stay on your device. Speech
+        recognition by OpenAI Whisper. The first run downloads the speech model once, then your browser keeps it.</div>
+    </footer>
+  </main>
+
+  <script type="application/json" id="page-seo">
+{
+  "home": {
+    "slug": "",
+    "title": "Free MP3 & Video to Text Converter, Private | RXKMA",
+    "description": "Convert MP3, audio and video to text free in your browser. Export transcripts or SRT subtitles, then translate them. No upload, and no sign-up to try."
+  },
+  "audio": {
+    "slug": "audio-to-text",
+    "title": "MP3 & Audio to Text Converter, Free and Private | RXKMA",
+    "description": "Convert MP3, WAV, M4A and other audio to text, timestamped scripts or SRT subtitles in your browser. Free to try, and nothing is uploaded."
+  },
+  "video": {
+    "slug": "video-to-text",
+    "title": "Video to Text Converter, Free and Private | RXKMA",
+    "description": "Transcribe the speech in any video into text, a timestamped script or SRT subtitles on your own device. Free to try, no upload."
+  },
+  "extract": {
+    "slug": "video-to-audio",
+    "title": "Extract Audio from Video as MP3 or WAV | RXKMA",
+    "description": "Pull the soundtrack out of a video and save it as an MP3 or WAV file. It runs in your browser and nothing is uploaded."
+  },
+  "translate": {
+    "slug": "translate",
+    "title": "Translate Text, Scripts and Subtitles into Many Languages | RXKMA",
+    "description": "Translate text, timestamped scripts and SRT or VTT subtitles into dozens of languages at once, privately on your own device."
+  },
+  "pricing": {
+    "slug": "pricing",
+    "title": "Pricing: Free to Try, Unlimited When You Sign In | RXKMA",
+    "description": "Use every RXKMA tool free without an account, or sign in with Google to remove the daily and size limits."
+  },
+  "about": {
+    "slug": "about",
+    "title": "About and Help: How RXKMA Works | RXKMA",
+    "description": "Plain-language help: which quality to choose, how transcripts, scripts and subtitles differ, privacy, limits and troubleshooting."
+  },
+  "contact": {
+    "slug": "contact",
+    "title": "Contact RXKMA | RXKMA",
+    "description": "Questions, bug reports, feature ideas or privacy requests? Get in touch with RXKMA."
+  },
+  "history": {
+    "slug": "history",
+    "title": "My History | RXKMA",
+    "description": "Your recent transcripts and translations saved on this device.",
+    "robots": "noindex, follow"
+  }
+}
+  </script>
+  <script src="site-config.js"></script>
+  <script type="module">
+    // ======================= SETTINGS (edit only this block) =======================
+    // 1) Paste your Google OAuth Client ID between the quotes, for example:
+    //    '123456789-abcdefg.apps.googleusercontent.com'
+    //    Leave it empty ('') until you have one. Do NOT type this line anywhere else.
+    const GOOGLE_CLIENT_ID = '1011788624971-q0s6br53ta29bjqjah3ipc7s94kqi5id.apps.googleusercontent.com';
+    // 2) Free limits for people who are not signed in. Signed-in users have no limits.
+    const LIMITS = { uses: 5, transcribeMin: 30, translateChars: 15000, translateLangs: 3, videoMB: 100 };
+    // 3) Your details, shown on the Privacy, Terms and Contact pages.
+    // Edit site-config.js (next to this file) instead. It is shared with privacy.html and terms.html.
+    const SITE = Object.assign({ owner: 'RXKMA', email: 'km5042227@gmail.com', country: 'India', updated: '23 December 2026', reply: '3 business days' }, window.SITE_CONFIG || {});
+    // ===============================================================================
+    const GOOGLE_ON = /^[\w-]+\.apps\.googleusercontent\.com$/.test(GOOGLE_CLIENT_ID);
+    const $ = id => document.getElementById(id);
+    const drop = $('drop'), fileIn = $('file'), go = $('go'), out = $('out'), bar = $('bar'), status = $('status');
+    let file = null, segs = [], fmt = 'plain', t0 = 0;
+    function selectModel(v) {
+      $('model').value = v;
+      document.querySelectorAll('.mc').forEach(b => b.classList.toggle('on', b.dataset.m === v));
+    }
+    document.querySelectorAll('.mc').forEach(b => b.onclick = () => selectModel(b.dataset.m));
+    selectModel(navigator.gpu ? 'onnx-community/whisper-large-v3-turbo' : 'Xenova/whisper-base');
+
+    const HINTS = { plain: 'Transcript: clean paragraphs of text.', script: 'Script: one line per spoken passage with its start time.', srt: 'Subtitles: an SRT file you can load into video players and editors.' };
+    const hms = t => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); };
+    const srtT = t => { const ms = Math.round(t * 1000); return [Math.floor(ms / 3600000), Math.floor(ms % 3600000 / 60000), Math.floor(ms % 60000 / 1000)].map(x => String(x).padStart(2, '0')).join(':') + ',' + String(ms % 1000).padStart(3, '0'); };
+    function render() {
+      let t = '';
+      if (fmt === 'srt') t = segs.map((g, i) => (i + 1) + '\n' + srtT(g.start) + ' --> ' + srtT(g.end) + '\n' + g.text).join('\n\n');
+      else if (fmt === 'script') t = segs.map(g => '[' + hms(g.start) + ']  ' + g.text).join('\n');
+      else {
+        const paras = []; let cur = '', last = 0;
+        for (const g of segs) { if (cur && (g.start - last > 2.5 || cur.length > 500)) { paras.push(cur); cur = ''; } cur += (cur ? ' ' : '') + g.text; last = g.end; }
+        if (cur) paras.push(cur); t = paras.join('\n\n');
+      }
+      out.value = t; out.scrollTop = out.scrollHeight; out.classList.toggle('mono', fmt !== 'plain');
+      $('copy').disabled = $('save').disabled = !t;
+    }
+    document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => {
+      fmt = b.dataset.fmt;
+      document.querySelectorAll('[data-fmt]').forEach(x => x.setAttribute('aria-selected', x === b));
+      $('hint').textContent = HINTS[fmt]; render();
+    });
+    function addSegs(res, offset, secs) {
+      const chunks = res.chunks && res.chunks.length ? res.chunks : [{ text: res.text, timestamp: [0, secs] }];
+      for (const c of chunks) {
+        const text = collapseRepeats(c.text || '').trim();
+        if (!text || (segs.length && segs[segs.length - 1].text === text)) continue;
+        const a = (c.timestamp && c.timestamp[0]) || 0, b = (c.timestamp && c.timestamp[1]) || a + 3;
+        segs.push({ start: offset + a, end: offset + Math.max(b, a + 1), text });
+      }
+    }
+    function showStats(done) {
+      const el = (Date.now() - t0) / 1000, words = segs.reduce((n, g) => n + g.text.split(/\s+/).length, 0);
+      $('stats').innerHTML = '<span>Audio done ' + hms(done) + '</span><span>' + words.toLocaleString() + ' words</span><span>Elapsed ' + hms(el) + '</span><span>' + (done / Math.max(el, 1)).toFixed(1) + 'x real time</span>';
+    }
+
+    function setFile(f) {
+      if (!f) return;
+      file = f;
+      $('fname').textContent = f.name; $('fsub').textContent = (f.size / 1048576).toFixed(1) + ' MB. Click to choose a different file.';
+      go.disabled = false;
+    }
+    drop.onclick = () => fileIn.click();
+    drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } };
+    fileIn.onchange = () => setFile(fileIn.files[0]);
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); setFile(e.dataTransfer.files[0]); };
+
+    function sniff(u) {
+      const t = n => String.fromCharCode(...u.slice(0, n));
+      if (t(3) === 'ID3' || (u[0] === 0xFF && (u[1] & 0xE0) === 0xE0)) return 'MP3';
+      if (t(4) === 'RIFF') return 'WAV';
+      if (t(4) === 'OggS') return 'OGG';
+      if (t(4) === 'fLaC') return 'FLAC';
+      if (String.fromCharCode(...u.slice(4, 8)) === 'ftyp') return 'MP4/M4A';
+      if (t(1) === '<') return 'a web page (HTML), not audio';
+      return 'an unknown format';
+    }
+
+    async function decodeNative(buf) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      try {
+        const audio = await ctx.decodeAudioData(buf.slice(0));
+        const off = new OfflineAudioContext(1, Math.ceil(audio.duration * 16000), 16000);
+        const src = off.createBufferSource();
+        src.buffer = audio; src.connect(off.destination); src.start();
+        return (await off.startRendering()).getChannelData(0);
+      } finally { ctx.close(); }
+    }
+
+    // Yields ~4-minute pieces of 16 kHz mono audio so even multi-hour MP3s fit in memory.
+    async function* segments(f, targetSec = 240) {
+      const buf = await f.arrayBuffer();
+      const kind = sniff(new Uint8Array(buf, 0, Math.min(16, buf.byteLength)));
+      if (kind !== 'MP3' || f.size < 15e6) {
+        let all = null;
+        try { all = await decodeNative(buf); } catch (e) { console.warn('Native decode failed', e); }
+        if (all) { const P = 16000 * targetSec; for (let a = 0; a < all.length; a += P) yield { samples: all.slice(a, a + P), frac: Math.min(1, (a + P) / all.length) }; return; }
+        if (kind !== 'MP3') throw new Error('Could not decode this file. It looks like ' + kind + '. ' + (document.body.dataset.page === 'video' ? 'Try an MP4 (H.264/AAC) or WebM video that has sound.' : 'Try re-exporting it as MP3 or WAV.'));
+      }
+      status.textContent = 'Loading long-audio decoder...';
+      const { MPEGDecoder } = await import('https://cdn.jsdelivr.net/npm/mpg123-decoder@1.0.1/+esm');
+      const dec = new MPEGDecoder();
+      await dec.ready;
+      const bytes = new Uint8Array(buf), STEP = 1 << 20, TARGET = 16000 * targetSec;
+      let t = 0, prev = 0, parts = [], len = 0;
+      const flush = () => { const o = new Float32Array(len); let k = 0; for (const p of parts) { o.set(p, k); k += p.length; } parts = []; len = 0; return o; };
+      try {
+        for (let pos = 0; pos < bytes.length; pos += STEP) {
+          await new Promise(q => setTimeout(q));
+          const r = dec.decode(bytes.subarray(pos, pos + STEP));
+          if (!r.samplesDecoded) continue;
+          const n = r.samplesDecoded, chs = r.channelData, ratio = r.sampleRate / 16000;
+          const m = new Float32Array(n);
+          for (let i = 0; i < n; i++) { let v = 0; for (const c of chs) v += c[i]; m[i] = v / chs.length; }
+          const out = new Float32Array(Math.ceil(n / ratio) + 2); let k = 0;
+          for (; ;) {
+            const i = Math.floor(t); if (i >= n - 1) break;
+            const a = i < 0 ? prev : m[i], b = m[i + 1];
+            out[k++] = a + (b - a) * (t - i); t += ratio;
+          }
+          t -= n; prev = m[n - 1];
+          parts.push(out.subarray(0, k)); len += k;
+          if (len >= TARGET) yield { samples: flush(), frac: Math.min(1, (pos + STEP) / bytes.length) };
+        }
+        if (len) yield { samples: flush(), frac: 1 };
+      } finally { dec.free(); }
+    }
+
+    const workerSrc = `
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+let tr = null; const files = {};
+self.onmessage = async (e) => {
+  const m = e.data;
+  try {
+    if (m.type === 'load') {
+      tr = await pipeline('automatic-speech-recognition', m.model, { ...(m.extra || {}), progress_callback: p => {
+        if (p.status === 'progress' && p.total) {
+          files[p.file] = [p.loaded, p.total];
+          let L = 0, T = 0; for (const k in files) { L += files[k][0]; T += files[k][1]; }
+          self.postMessage({ type: 'progress', L, T });
+        }
+      }});
+      self.postMessage({ type: 'loaded' });
+    } else if (m.type === 'run') {
+      const res = await tr(m.samples, m.opts);
+      self.postMessage({ type: 'result', text: res.text, chunks: res.chunks });
+    }
+  } catch (err) { self.postMessage({ type: 'error', message: String(err && err.message || err) }); }
+};`;
+
+
+    // Whisper sometimes loops ("get a chance to get a chance to ..."). Detect and collapse it.
+    const norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+    function collapseRepeats(text) {
+      const w = text.split(/\s+/).filter(Boolean), nw = w.map(norm), out = [];
+      let i = 0;
+      while (i < w.length) {
+        let hit = false;
+        for (let L = 1; L <= 15 && i + 2 * L <= w.length; L++) {
+          let k = 1;
+          while (i + (k + 1) * L <= w.length && nw.slice(i, i + L).every((x, j) => x === nw[i + k * L + j])) k++;
+          if (k >= (L === 1 ? 4 : 3)) { for (let j = 0; j < L; j++) out.push(w[i + j]); i += k * L; hit = true; break; }
+        }
+        if (!hit) { out.push(w[i]); i++; }
+      }
+      return out.join(' ');
+    }
+    const isLooped = t => { const c = collapseRepeats(t); return c.length < t.length * 0.6; };
+    const rms = a => { let s = 0; for (let i = 0; i < a.length; i += 8) s += a[i] * a[i]; return Math.sqrt(s / (a.length / 8)); };
+
+    const GPU_MODELS = {
+      'onnx-community/whisper-large-v3-turbo': 'fp16',
+      'onnx-community/whisper-small': 'fp32'
+    };
+    async function pipeOpts(modelId) {
+      if (!(modelId in GPU_MODELS)) return {};
+      const adapter = navigator.gpu ? await navigator.gpu.requestAdapter().catch(() => null) : null;
+      if (!adapter) throw new Error('This model needs WebGPU, which your browser or graphics card does not offer. Use a CPU option instead, or try the latest Chrome or Edge.');
+      return { device: 'webgpu', dtype: { encoder_model: GPU_MODELS[modelId], decoder_model_merged: 'q4' } };
+    }
+
+    const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+    let worker = null, workerModel = null, cancelPending = null, stopping = false;
+    let mode = 'worker', mainTr = null, mainModel = null;
+
+    class WorkerStartError extends Error { }
+
+    function newWorker() {
+      worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })), { type: 'module' });
+      workerModel = null;
+    }
+    function ask(msg, transfer, onProgress, watchdogMs) {
+      return new Promise((res, rej) => {
+        let timer = null;
+        const arm = () => { if (watchdogMs) { clearTimeout(timer); timer = setTimeout(() => rej(new WorkerStartError('timeout')), watchdogMs); } };
+        const fin = f => v => { clearTimeout(timer); f(v); };
+        cancelPending = fin(rej);
+        arm();
+        worker.onmessage = e => {
+          const d = e.data;
+          if (d.type === 'progress') { arm(); onProgress && onProgress(d); }
+          else if (d.type === 'error') { fin(rej)(new Error(d.message)); }
+          else fin(res)(d);
+        };
+        worker.onerror = () => fin(rej)(new WorkerStartError('worker failed'));
+        worker.postMessage(msg, transfer || []);
+      });
+    }
+
+    async function mainLoad(modelId, onP) {
+      const T = await import(LIB);
+      const files = {};
+      const cb = p => {
+        if (p.status === 'progress' && p.total) {
+          files[p.file] = [p.loaded, p.total];
+          let L = 0, TT = 0; for (const k in files) { L += files[k][0]; TT += files[k][1]; }
+          onP({ L, T: TT });
+        }
+      };
+      let last;
+      for (const proxy of [false]) {
+        try {
+          if (T.env && T.env.backends && T.env.backends.onnx && T.env.backends.onnx.wasm) { T.env.backends.onnx.wasm.proxy = proxy; T.env.backends.onnx.wasm.numThreads = 1; }
+          mainTr = await T.pipeline('automatic-speech-recognition', modelId, { ...(await pipeOpts(modelId)), progress_callback: cb });
+          mainModel = modelId; return;
+        } catch (e) { last = e; console.warn('Load failed (proxy=' + proxy + ')', e); }
+      }
+      throw last;
+    }
+
+    async function loadModel(modelId, onP) {
+      if (mode === 'worker') {
+        try {
+          if (!worker) newWorker();
+          if (workerModel !== modelId) { await ask({ type: 'load', model: modelId, extra: await pipeOpts(modelId) }, [], onP, 30000); workerModel = modelId; }
+          return;
+        } catch (e) {
+          if (!(e instanceof WorkerStartError)) throw e;
+          console.warn('Background worker unavailable, running in the page instead', e);
+          if (worker) { worker.terminate(); worker = null; }
+          mode = 'main';
+        }
+      }
+      if (mainModel !== modelId) await mainLoad(modelId, onP);
+    }
+
+    async function runModel(samples, opts) {
+      if (mode === 'worker') { const d = await ask({ type: 'run', samples, opts }, [samples.buffer]); return { text: d.text, chunks: d.chunks }; }
+      const r = await mainTr(samples, opts); return { text: r.text, chunks: r.chunks };
+    }
+
+    $('stop').onclick = () => {
+      stopping = true;
+      status.textContent = 'Stopping' + (mode === 'main' ? ' after the current part (the model cannot be interrupted mid-part in this mode)' : '') + '...';
+      if (mode === 'worker') {
+        if (cancelPending) cancelPending(new Error('stopped'));
+        if (worker) { worker.terminate(); worker = null; workerModel = null; }
+      }
+    };
+
+    go.onclick = async () => {
+      if (!(await useGate())) return;
+      let limitHit = false;
+      go.disabled = true; out.value = ''; segs = []; t0 = Date.now(); $('stats').innerHTML = ''; stopping = false;
+      $('copy').disabled = $('save').disabled = true; $('stop').style.display = 'inline-block';
+      bar.style.display = 'block'; bar.value = 0;
+      try {
+        status.textContent = 'Loading speech model...';
+        await loadModel($('model').value, d => {
+          bar.value = d.L / d.T * 100;
+          status.textContent = d.L >= d.T ? 'Model downloaded. Starting the speech engine (this can take up to a minute, the page may pause)...' : 'Downloading model: ' + (d.L / 1048576).toFixed(0) + ' of ' + (d.T / 1048576).toFixed(0) + ' MB so far (more files may follow)';
+        });
+        const opts = { chunk_length_s: 30, stride_length_s: 5, return_timestamps: true, no_repeat_ngram_size: 6, repetition_penalty: 1.1 };
+        const retryOpts = { ...opts, no_repeat_ngram_size: 3, repetition_penalty: 1.3 };
+        if ($('lang').value) { opts.language = $('lang').value; opts.task = 'transcribe'; }
+
+        status.textContent = 'Preparing audio...'; bar.value = 0;
+        let n = 0, done = 0;
+        for await (const seg of segments(file, mode === 'main' ? 30 : 240)) {
+          if (stopping) break;
+          n++;
+          const secs = seg.samples.length / 16000;
+          status.textContent = 'Transcribing part ' + n + ' (' + Math.round(done / 60) + ' min done, ' + Math.round(seg.frac * 100) + '% of the file read)...';
+          await new Promise(r => setTimeout(r, 30));
+          if (rms(seg.samples) > 0.003) { // skip near-silence, where Whisper tends to hallucinate
+            const copy = seg.samples.slice();
+            let res = await runModel(seg.samples, opts);
+            if (isLooped(res.text)) res = await runModel(copy, retryOpts);
+            addSegs(res, done, secs);
+          }
+          done += secs;
+          render(); showStats(done);
+          if (!user && done >= LIMITS.transcribeMin * 60) { limitHit = true; stopping = true; openAuth('time'); break; }
+          bar.value = seg.frac * 100;
+        }
+        status.textContent = limitHit ? ('Free limit reached after ' + LIMITS.transcribeMin + ' minutes. Sign in to transcribe the rest.') : (stopping ? 'Stopped. ' : 'All done. ') + 'Transcribed ' + Math.round(done / 60) + ' min of audio. Switch tabs to see the script or subtitles.';
+        if (user && segs.length) saveHist({ k: 'transcript', title: file ? file.name : 'Transcript', segs });
+      } catch (err) {
+        if (stopping) { status.textContent = 'Stopped. ' + out.value.length.toLocaleString() + ' characters kept below.'; }
+        else {
+          console.error(err);
+          status.textContent = 'Something went wrong: ' + (err.message || err) + (out.value ? ' Your transcript so far is kept below.' : '');
+        }
+      } finally {
+        cancelPending = null;
+        $('stop').style.display = 'none'; bar.style.display = 'none'; go.disabled = false;
+        $('copy').disabled = $('save').disabled = !out.value;
+      }
+    };
+
+
+    // ---------- Limits and sign-in ----------
+    const store = {
+      get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } },
+      del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+    };
+    let user = store.get('sk_user');
+    const today = () => new Date().toLocaleDateString('en-CA');
+    const usedToday = () => { const u = store.get('sk_usage'); return u && u.d === today() ? u.n : 0; };
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+    function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3500); }
+    function updateAuthUI() {
+      const u = $('usage'), left = Math.max(0, LIMITS.uses - usedToday());
+      u.textContent = user ? 'Unlimited' : left + ' of ' + LIMITS.uses + ' free left today';
+      u.classList.toggle('low', !user && left <= 1);
+      u.hidden = !user && usedToday() === 0;
+      $('navUsage').textContent = u.hidden ? '' : u.textContent;
+      if (document.body.dataset.page === 'history') renderHist();
+      if (user) {
+        $('authBtn').innerHTML = (user.picture ? '<img class="av" referrerpolicy="no-referrer" src="' + esc(user.picture) + '" alt="">' : '') + esc((user.name || 'Account').split(' ')[0]);
+        $('mName').textContent = user.name || 'Signed in'; $('mMail').textContent = user.email || '';
+      } else { $('authBtn').textContent = 'Sign in'; $('menu').hidden = true; }
+    }
+    async function useGate() {
+      if (user) return true;
+      let n = usedToday(), allowed = null;
+      try {   // the server counts free uses per network address, so other browsers on this computer share the count
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+        const r = await fetch('/api/usage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'consume' }), signal: ctl.signal });
+        clearTimeout(t);
+        if (r.ok) {
+          const d = await r.json();
+          if (typeof d.used === 'number') { allowed = !!d.allowed; n = allowed ? d.used - 1 : d.used; if (d.limit) LIMITS.uses = d.limit; }
+        }
+      } catch (e) { }
+      if (allowed === null) allowed = n < LIMITS.uses;   // server not available: fall back to this browser's own counter
+      if (!allowed) { store.set('sk_usage', { d: today(), n: Math.max(n, LIMITS.uses) }); updateAuthUI(); openAuth('uses'); return false; }
+      store.set('sk_usage', { d: today(), n: n + 1 }); updateAuthUI();
+      if (n + 1 === 2) maybeInvite();
+      const left = LIMITS.uses - n - 1;
+      if (left <= 1) toast(left === 0 ? 'That was your last free conversion for today.' : '1 free conversion left today.');
+      return true;
+    }
+    function maybeInvite() {
+      if (user || store.get('sk_inv') === today()) return;
+      store.set('sk_inv', today()); $('invite').hidden = false; clearTimeout(maybeInvite.t); maybeInvite.t = setTimeout(() => $('invite').hidden = true, 15000);
+    }
+    $('invYes').onclick = () => { $('invite').hidden = true; openAuth('manual'); };
+    $('invNo').onclick = () => { $('invite').hidden = true; };
+    const REASONS = {
+      uses: () => ['Daily limit reached', 'You have used your ' + LIMITS.uses + ' free conversions for today. Sign in to keep going, or come back tomorrow.'],
+      time: () => ['Free limit reached', 'Guests can transcribe the first ' + LIMITS.transcribeMin + ' minutes of a file. Your transcript so far is kept. Sign in to transcribe the rest.'],
+      chars: n => ['This text is too long', 'Your text has ' + Number(n).toLocaleString() + ' characters. Guests can translate up to ' + LIMITS.translateChars.toLocaleString() + ' characters at a time.'],
+      langs: n => ['Too many languages', 'You picked ' + n + ' languages. Guests can translate into up to ' + LIMITS.translateLangs + ' at once.'],
+      size: n => ['This file is too large', 'Your video is ' + n + ' MB. Guests can use files up to ' + LIMITS.videoMB + ' MB.'],
+      manual: () => ['Sign in', 'Sign in to remove all limits. It is free and optional.']
+    };
+    const dlg = $('authDlg');
+    async function openAuth(reason, info, alt) {
+      const [t, m] = (REASONS[reason] || REASONS.manual)(info);
+      $('authTitle').textContent = t; $('authMsg').textContent = m;
+      $('altBtn').hidden = !alt;
+      if (alt) { $('altBtn').textContent = alt.label; $('altBtn').onclick = () => { closeAuth(); alt.fn(); }; }
+      dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+      await renderGoogle();
+    }
+    const closeAuth = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+    $('authX').onclick = $('later').onclick = closeAuth;
+    dlg.addEventListener('click', e => { if (e.target === dlg) closeAuth(); });
+
+    function parseJwt(t) { const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''))); }
+    function signedIn(u) { user = u; store.set('sk_user', u); updateAuthUI(); closeAuth(); toast('Signed in as ' + (u.name || u.email) + '. Press the button again to continue.'); }
+    function onCred(resp) { try { const p = parseJwt(resp.credential); signedIn({ name: p.name, email: p.email, picture: p.picture }); } catch (e) { toast('Sign-in failed. Please try again.'); } }
+    async function renderGoogle() {
+      const box = $('gBtn'), note = $('authNote'); box.innerHTML = ''; $('demoBtn').hidden = true; note.textContent = '';
+      if (!GOOGLE_ON) { note.textContent = 'Google sign-in is not set up yet. The site owner needs to add a Google Client ID.'; $('demoBtn').hidden = false; return; }
+      if (location.protocol === 'file:') { note.textContent = 'Google sign-in only works when the page is hosted on a website (http or https), not opened as a local file.'; return; }
+      try {
+        if (!(window.google && google.accounts)) await loadScript('https://accounts.google.com/gsi/client', 'Could not load Google sign-in. Check your internet connection.');
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCred });
+        google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 280 });
+        note.textContent = 'We only use your name and email to show that you are signed in. Nothing about your files is shared.';
+      } catch (e) { note.textContent = e.message; }
+    }
+    $('demoBtn').onclick = () => signedIn({ name: 'Demo User', email: 'demo@example.com', demo: true });
+    $('authBtn').onclick = () => { if (user) $('menu').hidden = !$('menu').hidden; else openAuth('manual'); };
+    $('signOut').onclick = () => { user = null; store.del('sk_user'); try { window.google && google.accounts.id.disableAutoSelect(); } catch (e) { } updateAuthUI(); toast('Signed out.'); };
+    document.addEventListener('click', e => { if (!e.target.closest('.acct')) $('menu').hidden = true; });
+    const LIMROWS = '<tr><th>What</th><th>Guest</th><th>Signed in</th></tr>' + [
+      ['Conversions per day', LIMITS.uses, 'Unlimited'],
+      ['Audio and Video to Text', 'First ' + LIMITS.transcribeMin + ' minutes of each file', 'Full length'],
+      ['Video to Audio', 'Files up to ' + LIMITS.videoMB + ' MB', 'Any size your browser can handle'],
+      ['Translate: text length', 'Up to ' + LIMITS.translateChars.toLocaleString() + ' characters', 'No limit'],
+      ['Translate: languages at once', 'Up to ' + LIMITS.translateLangs, 'All of them']
+    ].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('');
+
+    // ---------- History (saved in this browser for signed-in users) ----------
+    function saveHist(item) {
+      const h = store.get('sk_hist') || []; item.id = Date.now(); h.unshift(item);
+      while (h.length > 10) h.pop();
+      for (; ;) {
+        try { localStorage.setItem('sk_hist', JSON.stringify(h)); toast('Saved to My history.'); return; }
+        catch (e) { if (h.length <= 1) { toast('Not enough browser storage to save this to your history.'); return; } h.pop(); }
+      }
+    }
+    function segsToText(list, f) {
+      if (f === 'srt') return list.map((g, i) => (i + 1) + '\n' + srtT(g.start) + ' --> ' + srtT(g.end) + '\n' + g.text).join('\n\n');
+      if (f === 'script') return list.map(g => '[' + hms(g.start) + ']  ' + g.text).join('\n');
+      const paras = []; let cur = '', last = 0;
+      for (const g of list) { if (cur && (g.start - last > 2.5 || cur.length > 500)) { paras.push(cur); cur = ''; } cur += (cur ? ' ' : '') + g.text; last = g.end; }
+      if (cur) paras.push(cur); return paras.join('\n\n');
+    }
+    function renderHist() {
+      const box = $('histList');
+      if (!user) { box.innerHTML = '<p style="color:var(--mute)">Sign in to keep your recent transcripts and translations here.</p><div><button class="btn primary" id="histSign">Sign in with Google</button></div>'; $('histSign').onclick = () => openAuth('manual'); return; }
+      const h = store.get('sk_hist') || [];
+      if (!h.length) { box.innerHTML = '<p style="color:var(--mute)">Nothing saved yet. Your next transcript or translation will appear here.</p>'; return; }
+      box.innerHTML = h.map(it => {
+        const when = new Date(it.id).toLocaleString();
+        if (it.k === 'transcript') {
+          const words = it.segs.reduce((n, g) => n + g.text.split(/\s+/).length, 0);
+          return '<div class="hi"><div><span class="badge">Transcript</span><b>' + esc(it.title) + '</b></div><small>' + when + ' &middot; ' + words.toLocaleString() + ' words &middot; ' + hms(it.segs[it.segs.length - 1].end) + ' of audio</small>' +
+            '<details><summary>Preview</summary><pre>' + esc(segsToText(it.segs, 'plain').slice(0, 1500)) + '</pre></details>' +
+            '<div class="row"><button class="btn sm" data-act="copy" data-id="' + it.id + '">Copy</button><button class="btn sm" data-act="txt" data-id="' + it.id + '">Download .txt</button><button class="btn sm" data-act="srt" data-id="' + it.id + '">Download .srt</button><span class="spacer"></span><button class="btn sm" data-act="del" data-id="' + it.id + '">Delete</button></div></div>';
+        }
+        const codes = Object.keys(it.texts);
+        return '<div class="hi"><div><span class="badge">Translation</span><b>' + esc(it.title) + '</b></div><small>' + when + ' &middot; ' + codes.map(c => LNAME[c] || c).join(', ') + '</small>' +
+          '<div class="row"><select data-sel="' + it.id + '">' + codes.map(c => '<option value="' + c + '">' + (LNAME[c] || c) + '</option>').join('') + '</select><button class="btn sm" data-act="copy" data-id="' + it.id + '">Copy</button><button class="btn sm" data-act="txt" data-id="' + it.id + '">Download</button><span class="spacer"></span><button class="btn sm" data-act="del" data-id="' + it.id + '">Delete</button></div></div>';
+      }).join('');
+    }
+    $('histList').onclick = async e => {
+      const b = e.target.closest('button[data-act]'); if (!b) return;
+      const h = store.get('sk_hist') || [], it = h.find(x => String(x.id) === b.dataset.id); if (!it) return;
+      if (b.dataset.act === 'del') { store.set('sk_hist', h.filter(x => x.id !== it.id)); renderHist(); return; }
+      let text, name, type = 'text/plain';
+      if (it.k === 'transcript') { const f = b.dataset.act === 'srt' ? 'srt' : 'plain'; text = segsToText(it.segs, f); name = it.title.replace(/\.[^.]+$/, '') + (f === 'srt' ? '.srt' : '.txt'); }
+      else { const c = document.querySelector('select[data-sel="' + it.id + '"]').value; text = it.texts[c]; name = it.title + ' - ' + (LNAME[c] || c) + '.' + (it.ext || 'txt'); }
+      if (b.dataset.act === 'copy') { await navigator.clipboard.writeText(text); toast('Copied.'); } else saveBlob(new Blob([text], { type }), name);
+    };
+    $('histClear').onclick = () => { if (confirm('Delete all saved history on this device?')) { store.del('sk_hist'); renderHist(); } };
+    $('menu').addEventListener('click', e => { if (e.target.closest('a')) $('menu').hidden = true; });
+
+    // ---------- Pricing ----------
+    const PLANS = [
+      { n: 'Guest', price: 'Free', sub: 'No account needed', f: [LIMITS.uses + ' conversions per day', 'Transcribe the first ' + LIMITS.transcribeMin + ' minutes of a file', 'Video to Audio up to ' + LIMITS.videoMB + ' MB', 'Translate up to ' + LIMITS.translateChars.toLocaleString() + ' characters into ' + LIMITS.translateLangs + ' languages'], btn: '<a class="btn" href="/audio-to-text">Start now</a>' },
+      { n: 'Free account', hot: true, tag: 'Most popular', price: 'Free', sub: 'Sign in with Google', f: ['Unlimited conversions', 'Full-length files, no size limits', 'Translate any amount into any number of languages', 'Recent history saved on this device'], btn: '<button class="btn primary" data-act="signin">Sign in with Google</button>' },
+      { n: 'Pro', soon: true, price: 'Coming soon', sub: 'Planned for heavy and business use', f: ['History synced across your devices', 'Fast cloud transcription for very long files', 'Commercial-use licence', 'Priority support'], btn: '<button class="btn" disabled>Coming soon</button>' }
+    ];
+    $('plans').innerHTML = PLANS.map(x => '<div class="plan' + (x.hot ? ' hot' : '') + (x.soon ? ' soon' : '') + '">' + (x.tag ? '<span class="tag">' + x.tag + '</span>' : '') + '<h3>' + x.n + '</h3><div class="price">' + x.price + '</div><p class="sub">' + x.sub + '</p><ul>' + x.f.map(i => '<li>' + i + '</li>').join('') + '</ul>' + x.btn + '</div>').join('');
+    $('plans').onclick = e => { if (e.target.closest('[data-act=signin]')) { if (user) toast('You are already signed in.'); else openAuth('manual'); } };
+    $('limTbl').innerHTML = $('limTbl2').innerHTML = LIMROWS;
+    updateAuthUI();
+
+    // ---------- Pages ----------
+    const PAGES = {
+      home: { h: 'Home', p: '' },
+      audio: { h: 'MP3 to <span>Text</span>', p: 'Turn any audio into a transcript, a timestamped script or subtitles. Free to try, and your audio never leaves your device.', accept: 'audio/*,.mp3', drop: 'Choose or drop an audio file', sub: 'MP3, WAV, M4A, OGG, FLAC and more', h2: '1 &middot; Add your audio' },
+      video: { h: 'Video to <span>Text</span>', p: 'Transcribe the speech in any video into text, a timestamped script or subtitles. Everything stays on your device.', accept: 'video/*,audio/*', drop: 'Choose or drop a video file', sub: 'MP4, WebM, MOV and more. MP4 (H.264/AAC) or WebM work best', h2: '1 &middot; Add your video' },
+      about: { h: 'About <span>&amp; Help</span>', p: 'Everything explained in simple words: what each option does, which one to pick, and what to do if something goes wrong.' },
+      privacy: { h: 'Privacy <span>Policy</span>', p: 'What this site does and does not do with your data, in plain words.' },
+      terms: { h: 'Terms of <span>Service</span>', p: 'The simple rules for using this site.' },
+      contact: { h: 'Contact <span>us</span>', p: 'Questions, bug reports, feature ideas or privacy requests. We would love to hear from you.' },
+      pricing: { h: 'Simple <span>pricing</span>', p: 'Start free with no account. Sign in with Google to remove the limits. Pro is on the way.' },
+      history: { h: 'My <span>history</span>', p: 'Recent transcripts and translations saved on this device.' },
+      translate: { h: '<span>Translate</span>', p: 'Translate text, scripts and subtitles into many languages at once. Everything runs on your device.' },
+      extract: { h: 'Video to <span>Audio</span>', p: 'Pull the soundtrack out of a video as an MP3 or WAV file. Nothing is uploaded anywhere.' }
+    };
+    const BRAND = 'RXKMA';
+    const SEO = JSON.parse($('page-seo').textContent);
+    const HOME_TITLE = SEO.home.title;
+    document.querySelectorAll('.brandname').forEach(e => e.textContent = BRAND);
+    const ICONS = {
+      mic: 'M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4',
+      film: 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+      wave: 'M5 9v6M9 5v14M13 8v8M17 6v12M21 10v4',
+      lock: 'M6 11V8a6 6 0 1112 0v3M5 11h14v9H5z',
+      inf: 'M7 9a3 3 0 100 6c3 0 7-6 10-6a3 3 0 110 6c-3 0-7-6-10-6',
+      bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+      doc: 'M5 4h14M5 9h14M5 14h9M5 19h6',
+      globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+      check: 'M5 12l5 5 9-10',
+      trans: 'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M12 5c0 3-3 6-7 8M13 21l4-10 4 10M14.5 18h5'
+    };
+    document.querySelectorAll('i[data-i]').forEach(el => el.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONS[el.dataset.i] + '"/></svg>');
+    $('wave').innerHTML = Array.from({ length: 36 }, (_, i) => '<b style="--h:' + Math.round(18 + 70 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21))) + '%;--d:' + (i * 0.07).toFixed(2) + 's"></b>').join('');
+    let curPage = null, lastT = null;
+    
+    // ---------- Real page addresses (no #) ----------
+    const ROUTES = Object.fromEntries(Object.entries(SEO).map(([k, v]) => [k, k === 'home' ? '/' : '/' + v.slug]));
+    const PATH2KEY = Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [v, k]));
+    const CLEAN = location.protocol === 'http:' || location.protocol === 'https:';   // a local file has no server, so it keeps #links
+    const ORIGIN = (() => { try { return new URL(document.querySelector('link[rel=canonical]').href).origin; } catch (e) { return location.origin; } })();
+    const hrefFor = k => CLEAN ? ROUTES[k] : '#' + k;
+    function keyFromHref(h) {
+      if (!h) return null;
+      if (h[0] === '#') { const k = h.slice(1); return ROUTES[k] ? k : null; }
+      const p = h.split('#')[0].split('?')[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      return PATH2KEY[p] || null;
+    }
+    function currentKey() {
+      if (CLEAN) {
+        const p = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+        const old = location.hash.slice(1);                       // old-style #audio links still work
+        if (PATH2KEY[p] && PATH2KEY[p] !== 'home') return PATH2KEY[p];
+        if (PAGES[old]) return old;
+        return PATH2KEY[p] || 'home';
+      }
+      const k = location.hash.slice(1); return PAGES[k] ? k : 'home';
+    }
+    function navigate(k) {
+      if (CLEAN) { if (location.pathname !== ROUTES[k]) history.pushState({}, '', ROUTES[k]); setPage(); }
+      else location.hash = k;
+    }
+    function setMeta(sel, val) { const el = document.querySelector(sel); if (el) el.setAttribute('content', val); }
+    function setPage() {
+      let k = currentKey();
+      if (k === 'privacy' || k === 'terms') { location.replace(k + '.html'); return; }
+      const busy = $('stop').style.display === 'inline-block';
+      document.body.dataset.page = k;
+      document.querySelectorAll('#nav a').forEach(a => { if (keyFromHref(a.getAttribute('href')) === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      closeMenu();
+      const P = PAGES[k];
+      $('h1').innerHTML = P.h; $('hsub').textContent = P.p;
+      {
+        const S = SEO[k];
+        document.title = S.title;
+        const url = ORIGIN + (CLEAN ? ROUTES[k] : '/');
+        setMeta('meta[name=description]', S.description);
+        setMeta('meta[name=robots]', S.robots || 'index, follow, max-image-preview:large, max-snippet:-1');
+        setMeta('meta[property="og:title"]', S.title.replace(/ \| RXKMA$/, ''));
+        setMeta('meta[property="og:description"]', S.description);
+        const c = document.querySelector('link[rel=canonical]'); if (c) c.href = url;
+        setMeta('meta[property="og:url"]', url);
+        if (CLEAN) {                       // show the clean address even if the visitor arrived by an old #link or /index.html
+          const cur = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+          if (cur !== ROUTES[k] || location.hash) history.replaceState(history.state, '', ROUTES[k]);
+        }
+      }
+      if (curPage !== k) window.scrollTo(0, 0);
+      if ((k === 'audio' || k === 'video') && k !== lastT && !busy) {
+        lastT = k;
+        fileIn.accept = P.accept; fileIn.value = ''; file = null; go.disabled = true;
+        $('fname').textContent = P.drop; $('fsub').textContent = P.sub; $('h2a').innerHTML = P.h2;
+      }
+      curPage = k;
+      if (k === 'history') renderHist();
+    }
+    window.addEventListener('hashchange', setPage);
+    window.addEventListener('popstate', setPage);
+    // turn every internal page link into a real address, and switch pages without reloading
+    document.querySelectorAll('a[href]').forEach(a => { const k = keyFromHref(a.getAttribute('href')); if (k && !/^(privacy|terms)$/.test(k)) a.setAttribute('href', hrefFor(k)); });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+      const k = keyFromHref(a.getAttribute('href'));
+      if (k) { e.preventDefault(); navigate(k); }
+    });
+    // phone menu
+    const menuBtn = $('menuBtn'), navEl = $('nav');
+    function closeMenu() { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }
+    menuBtn.onclick = () => { const o = navEl.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', e => { if (!e.target.closest('#nav') && !e.target.closest('#menuBtn')) closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 960) closeMenu(); });
+
+    // ---------- Video to Audio ----------
+    let vf = null;
+    const vIn = $('vfile'), vDrop = $('vdrop');
+    function setV(f) { if (!f) return; vf = f; $('vname').textContent = f.name; $('vsub').textContent = (f.size / 1048576).toFixed(1) + ' MB. Click to choose a different file.'; $('vgo').disabled = false; }
+    vDrop.onclick = () => vIn.click();
+    vDrop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vIn.click(); } };
+    vIn.onchange = () => setV(vIn.files[0]);
+    vDrop.ondragover = e => { e.preventDefault(); vDrop.classList.add('over'); };
+    vDrop.ondragleave = () => vDrop.classList.remove('over');
+    vDrop.ondrop = e => { e.preventDefault(); vDrop.classList.remove('over'); setV(e.dataTransfer.files[0]); };
+
+    const tick = () => new Promise(r => setTimeout(r));
+    function loadScript(src, msg) {
+      return new Promise((res, rej) => {
+        const el = document.createElement('script'); el.src = src; el.onload = res;
+        el.onerror = () => rej(new Error(msg || 'Could not load the MP3 encoder. Check your internet connection, or choose WAV.')); document.head.appendChild(el);
+      });
+    }
+    const to16 = x => { x = Math.max(-1, Math.min(1, x)); return x < 0 ? x * 32768 : x * 32767; };
+
+    $('vgo').onclick = async () => {
+      if (!user && vf.size > LIMITS.videoMB * 1048576) { openAuth('size', (vf.size / 1048576).toFixed(0)); return; }
+      if (!(await useGate())) return;
+      const st = $('vstatus'), vb = $('vbar');
+      $('vgo').disabled = true; $('vresult').style.display = 'none'; vb.style.display = 'block'; vb.value = 0;
+      try {
+        st.textContent = 'Reading video...'; await tick();
+        const buf = await vf.arrayBuffer();
+        st.textContent = 'Extracting the audio track...'; await tick();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let audio;
+        try { audio = await ctx.decodeAudioData(buf); }
+        catch (e) { throw new Error('Your browser could not read an audio track from this video. Use an MP4 (H.264/AAC) or WebM file, and check that the video has sound.'); }
+        finally { ctx.close(); }
+        const sr = audio.sampleRate, len = audio.length, srcN = audio.numberOfChannels;
+        const nch = ($('vch').value === '1' || srcN === 1) ? 1 : 2;
+        const chans = Array.from({ length: srcN }, (_, i) => audio.getChannelData(i));
+        const block = (a, b) => {
+          const n = b - a;
+          if (nch === 1) { const m = new Int16Array(n); for (let i = 0; i < n; i++) { let v = 0; for (const c of chans) v += c[a + i]; m[i] = to16(v / srcN); } return [m]; }
+          const l = new Int16Array(n), r = new Int16Array(n);
+          for (let i = 0; i < n; i++) { l[i] = to16(chans[0][a + i]); r[i] = to16(chans[1][a + i]); }
+          return [l, r];
+        };
+        const fmt = $('vfmt').value, parts = [], B = 1152 * 40;
+        if (fmt === 'mp3') {
+          st.textContent = 'Encoding MP3...';
+          if (!window.lamejs) await loadScript('https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js');
+          const enc = new window.lamejs.Mp3Encoder(nch, sr, +$('vkbps').value);
+          for (let s = 0; s < len; s += B) {
+            const [l, r] = block(s, Math.min(len, s + B));
+            const d = nch === 1 ? enc.encodeBuffer(l) : enc.encodeBuffer(l, r);
+            if (d.length) parts.push(d);
+            vb.value = s / len * 100; await tick();
+          }
+          parts.push(enc.flush());
+        } else {
+          st.textContent = 'Building WAV...';
+          const bytes = len * nch * 2, h = new DataView(new ArrayBuffer(44));
+          const w = (o, t) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+          w(0, 'RIFF'); h.setUint32(4, 36 + bytes, true); w(8, 'WAVE'); w(12, 'fmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true);
+          h.setUint16(22, nch, true); h.setUint32(24, sr, true); h.setUint32(28, sr * nch * 2, true); h.setUint16(32, nch * 2, true); h.setUint16(34, 16, true);
+          w(36, 'data'); h.setUint32(40, bytes, true); parts.push(h.buffer);
+          for (let s = 0; s < len; s += B) {
+            const ch = block(s, Math.min(len, s + B));
+            if (nch === 1) parts.push(ch[0]);
+            else { const n = ch[0].length, o = new Int16Array(n * 2); for (let i = 0; i < n; i++) { o[2 * i] = ch[0][i]; o[2 * i + 1] = ch[1][i]; } parts.push(o); }
+            vb.value = s / len * 100; await tick();
+          }
+        }
+        const blob = new Blob(parts, { type: fmt === 'mp3' ? 'audio/mpeg' : 'audio/wav' });
+        const url = URL.createObjectURL(blob), base = vf.name.replace(/\.[^.]+$/, '');
+        $('vplayer').src = url; $('vdl').href = url; $('vdl').download = base + '.' + fmt;
+        $('vinfo').textContent = hms(len / sr) + ' of audio, ' + (blob.size / 1048576).toFixed(1) + ' MB';
+        $('vresult').style.display = 'block';
+        st.textContent = 'Done. Your audio is ready.';
+      } catch (err) {
+        console.error(err); st.textContent = 'Something went wrong: ' + (err.message || err);
+      } finally { vb.style.display = 'none'; $('vgo').disabled = false; }
+    };
+
+    // ---------- Bulk Translate ----------
+    const LANGS = [['English', 'eng_Latn'], ['Hindi', 'hin_Deva'], ['Kannada', 'kan_Knda'], ['Tamil', 'tam_Taml'], ['Telugu', 'tel_Telu'], ['Malayalam', 'mal_Mlym'], ['Marathi', 'mar_Deva'], ['Bengali', 'ben_Beng'], ['Gujarati', 'guj_Gujr'], ['Punjabi', 'pan_Guru'], ['Urdu', 'urd_Arab'], ['Nepali', 'npi_Deva'],
+    ['Spanish', 'spa_Latn'], ['French', 'fra_Latn'], ['German', 'deu_Latn'], ['Italian', 'ita_Latn'], ['Portuguese', 'por_Latn'], ['Dutch', 'nld_Latn'], ['Polish', 'pol_Latn'], ['Ukrainian', 'ukr_Cyrl'], ['Russian', 'rus_Cyrl'], ['Romanian', 'ron_Latn'], ['Swedish', 'swe_Latn'], ['Czech', 'ces_Latn'], ['Greek', 'ell_Grek'], ['Hungarian', 'hun_Latn'], ['Turkish', 'tur_Latn'],
+    ['Arabic', 'arb_Arab'], ['Persian', 'pes_Arab'], ['Hebrew', 'heb_Hebr'], ['Chinese (Simplified)', 'zho_Hans'], ['Chinese (Traditional)', 'zho_Hant'], ['Japanese', 'jpn_Jpan'], ['Korean', 'kor_Hang'], ['Vietnamese', 'vie_Latn'], ['Thai', 'tha_Thai'], ['Indonesian', 'ind_Latn'], ['Malay', 'zsm_Latn'], ['Filipino', 'tgl_Latn'], ['Swahili', 'swh_Latn']];
+    const PRESETS = {
+      indian: ['hin_Deva', 'kan_Knda', 'tam_Taml', 'tel_Telu', 'mal_Mlym', 'mar_Deva', 'ben_Beng', 'guj_Gujr', 'pan_Guru', 'urd_Arab'],
+      europe: ['spa_Latn', 'fra_Latn', 'deu_Latn', 'ita_Latn', 'por_Latn', 'nld_Latn', 'pol_Latn', 'ukr_Cyrl', 'ron_Latn', 'swe_Latn'],
+      asia: ['zho_Hans', 'zho_Hant', 'jpn_Jpan', 'kor_Hang', 'vie_Latn', 'tha_Thai', 'ind_Latn', 'zsm_Latn', 'tgl_Latn']
+    };
+    const LNAME = Object.fromEntries(LANGS.map(([n, c]) => [c, n]));
+    const trSel = new Set(['hin_Deva']);
+    let trTr = null, trStopFlag = false, trRes = {}, trCur = null, trBase = 'translation';
+
+    $('trSrc').innerHTML = LANGS.map(([n, c]) => '<option value="' + c + '">' + n + '</option>').join('');
+    function trChips() {
+      const q = $('trSearch').value.trim().toLowerCase();
+      const list = LANGS.filter(([n]) => n.toLowerCase().includes(q));
+      $('trLangs').innerHTML = list.map(([n, c]) => '<label class="chip"><input type="checkbox" value="' + c + '"' + (trSel.has(c) ? ' checked' : '') + '><span>' + n + '</span></label>').join('') || '<span style="color:var(--mute)">No language matches your search.</span>';
+      $('trCount').textContent = trSel.size ? trSel.size + ' language' + (trSel.size > 1 ? 's' : '') + ' selected: ' + [...trSel].map(c => LNAME[c]).join(', ') : 'Pick at least one language.';
+    }
+    $('trLangs').onchange = e => { if (e.target.type === 'checkbox') { e.target.checked ? trSel.add(e.target.value) : trSel.delete(e.target.value); trChips(); } };
+    $('trSearch').oninput = trChips;
+    document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+      if (b.dataset.preset === 'clear') trSel.clear(); else PRESETS[b.dataset.preset].forEach(c => trSel.add(c));
+      trChips();
+    });
+    trChips();
+
+    function trimToLimit(text, max) {
+      const t = text.replace(/\r\n?/g, '\n'), blocks = t.split(/(\n{2,})/);
+      let out = '';
+      for (const b of blocks) { if ((out + b).length > max) break; out += b; }
+      out = out.trimEnd(); if (out) return out;
+      for (const l of t.split('\n')) { const n = out ? out + '\n' + l : l; if (n.length > max) break; out = n; }
+      if (out) return out;
+      for (const c of chunkText(t)) { const n = out ? out + ' ' + c : c; if (n.length > max) break; out = n; }
+      return out || t.slice(0, max);
+    }
+    function chunkText(p) {
+      const sents = p.split(/(?<=[.!?\u2026\u0964\u06D4\u3002\uFF01\uFF1F])\s+/).flatMap(x => x.length > 420 ? x.split(/(?<=[,;:\u3001\uFF0C])\s*/) : [x]);
+      const out = []; let cur = '';
+      for (const x of sents) {
+        if (cur && (cur + ' ' + x).length > 320) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+    function parseInput(text) {
+      const t = text.replace(/\r\n?/g, '\n');
+      if (/-->/.test(t)) {
+        const items = t.split(/\n{2,}/).filter(b => b.trim()).map(b => {
+          const L = b.split('\n'), i = L.findIndex(l => l.includes('-->'));
+          return i < 0 ? { raw: b } : { pre: L.slice(0, i + 1).join('\n'), unit: L.slice(i + 1).join(' ').replace(/\s+/g, ' ').trim() };
+        });
+        return { kind: 'sub', items, ext: /^\s*WEBVTT/.test(t) ? 'vtt' : 'srt' };
+      }
+      const lines = t.split('\n'), ne = lines.filter(l => l.trim()), sc = /^(\[\d{1,2}(?::\d{2}){1,2}\])\s+(.*)$/;
+      if (ne.length && ne.filter(l => sc.test(l)).length / ne.length > 0.6)
+        return { kind: 'script', ext: 'txt', items: lines.map(l => { const m = l.match(sc); return m ? { pre: m[1], unit: m[2].trim() } : { raw: l }; }) };
+      return { kind: 'plain', ext: 'txt', items: t.split(/\n{2,}/).map(x => x.replace(/\n/g, ' ').trim()).filter(Boolean).map(x => ({ chunks: chunkText(x) })) };
+    }
+    const unitsOf = P => P.items.flatMap(it => it.chunks ? it.chunks : ('unit' in it ? [it.unit] : []));
+    function assemble(P, tr) {
+      let k = 0;
+      if (P.kind === 'plain') return P.items.map(it => it.chunks.map(() => tr[k++]).join(' ')).join('\n\n');
+      const parts = P.items.map(it => 'unit' in it ? (P.kind === 'sub' ? it.pre + '\n' + tr[k++] : it.pre + '  ' + tr[k++]) : it.raw);
+      return parts.join(P.kind === 'sub' ? '\n\n' : '\n') + (P.kind === 'sub' ? '\n' : '');
+    }
+    let trTimer = null;
+    function trInfo() {
+      const t = $('trIn').value;
+      if (!t.trim()) { $('trInfo').textContent = ''; return; }
+      const P = parseInput(t), n = unitsOf(P).filter(Boolean).length;
+      $('trInfo').textContent = ({ sub: 'Subtitles', script: 'Timestamped script', plain: 'Plain text' })[P.kind] + ' detected, ' + n.toLocaleString() + ' pieces, ' + t.length.toLocaleString() + ' characters';
+    }
+    $('trIn').oninput = () => { clearTimeout(trTimer); trTimer = setTimeout(trInfo, 300); };
+    $('trOpen').onclick = () => $('trFile').click();
+    $('trFile').onchange = async () => {
+      const f = $('trFile').files[0]; if (!f) return;
+      $('trIn').value = await f.text(); trBase = f.name.replace(/\.[^.]+$/, ''); trInfo(); $('trFile').value = '';
+    };
+    $('trUse').onclick = () => {
+      if (!out.value.trim()) { $('trStatus').textContent = 'No transcript yet. Transcribe a file on the Audio or Video page first, or paste text above.'; return; }
+      $('trIn').value = out.value; trBase = file ? file.name.replace(/\.[^.]+$/, '') : 'transcript'; trInfo();
+      $('trStatus').textContent = 'Loaded your latest ' + ({ plain: 'transcript', script: 'script', srt: 'subtitles' })[fmt] + '.';
+    };
+    $('trClear').onclick = () => { $('trIn').value = ''; trInfo(); };
+
+    async function loadTr() {
+      if (trTr) return;
+      const T = await import(LIB), files = {};
+      if (T.env && T.env.backends && T.env.backends.onnx && T.env.backends.onnx.wasm) { T.env.backends.onnx.wasm.proxy = false; T.env.backends.onnx.wasm.numThreads = 1; }
+      trTr = await T.pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+        progress_callback: p => {
+          if (p.status === 'progress' && p.total) {
+            files[p.file] = [p.loaded, p.total]; let L = 0, TT = 0; for (const k in files) { L += files[k][0]; TT += files[k][1]; }
+            $('trBar').value = L / TT * 100;
+            $('trStatus').textContent = L >= TT ? 'Model downloaded. Starting the translator (the page may pause)...' : 'Downloading translation model: ' + (L / 1048576).toFixed(0) + ' of ' + (TT / 1048576).toFixed(0) + ' MB so far';
+          }
+        }
+      });
+    }
+
+    function showTr(code) {
+      trCur = code; $('trOut').value = trRes[code] || '';
+      document.querySelectorAll('#trTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.c === code));
+    }
+    function trTabs() {
+      const codes = Object.keys(trRes);
+      $('trRes').style.display = codes.length ? 'block' : 'none';
+      $('trTabs').innerHTML = codes.map(c => '<button role="tab" data-c="' + c + '" aria-selected="false">' + LNAME[c] + '</button>').join('');
+      $('trTabs').querySelectorAll('button').forEach(b => b.onclick = () => showTr(b.dataset.c));
+      if (codes.length) showTr(codes.includes(trCur) ? trCur : codes[0]);
+    }
+
+    $('trStop').onclick = () => { trStopFlag = true; $('trStatus').textContent = 'Stopping after this batch...'; };
+    $('trGo').onclick = async () => {
+      const text = $('trIn').value;
+      if (!text.trim()) { $('trStatus').textContent = 'Add some text first.'; return; }
+      if (!trSel.size) { $('trStatus').textContent = 'Pick at least one language to translate into.'; return; }
+      const src = $('trSrc').value, targets = [...trSel].filter(c => c !== src);
+      if (!targets.length) { $('trStatus').textContent = 'The text is already in that language. Pick a different target.'; return; }
+      if (!user) {
+        if (text.length > LIMITS.translateChars) {
+          openAuth('chars', text.length, {
+            label: 'Translate the first ' + LIMITS.translateChars.toLocaleString() + ' characters instead', fn: () => {
+              $('trIn').value = trimToLimit(text, LIMITS.translateChars); trInfo();
+              $('trStatus').textContent = 'Translating the first part of your text (guest limit). Sign in to translate everything.'; $('trGo').click();
+            }
+          });
+          return;
+        }
+        if (targets.length > LIMITS.translateLangs) {
+          openAuth('langs', targets.length, {
+            label: 'Translate into the first ' + LIMITS.translateLangs + ' languages instead', fn: () => {
+              const keep = targets.slice(0, LIMITS.translateLangs); trSel.clear(); keep.forEach(c => trSel.add(c)); trChips(); $('trGo').click();
+            }
+          });
+          return;
+        }
+      }
+      if (!(await useGate())) return;
+      const P = parseInput(text), units = unitsOf(P), idx = units.map((u, i) => u ? i : -1).filter(i => i >= 0);
+      trStopFlag = false; trRes = {}; trTabs();
+      $('trGo').disabled = true; $('trStop').style.display = 'inline-block'; $('trBar').style.display = 'block'; $('trBar').value = 0;
+      const t0 = Date.now(), total = idx.length * targets.length; let done = 0;
+      try {
+        if (!trTr) { $('trStatus').textContent = 'Loading translation model...'; await loadTr(); }
+        for (const tgt of targets) {
+          if (trStopFlag) break;
+          const outU = units.map(() => '');
+          for (let b = 0; b < idx.length && !trStopFlag; b += 6) {
+            const ids = idx.slice(b, b + 6);
+            $('trStatus').textContent = 'Translating into ' + LNAME[tgt] + ' (' + (targets.indexOf(tgt) + 1) + ' of ' + targets.length + ')...';
+            const r = await trTr(ids.map(i => units[i]), { src_lang: src, tgt_lang: tgt, max_new_tokens: 256 });
+            const arr = Array.isArray(r) ? r : [r];
+            ids.forEach((i, k) => { outU[i] = collapseRepeats((arr[k] && arr[k].translation_text) || ''); });
+            done += ids.length; $('trBar').value = done / total * 100;
+            const el = (Date.now() - t0) / 1000, rate = done / Math.max(el, 1), left = (total - done) / Math.max(rate, 0.01);
+            $('trStats').innerHTML = '<span>' + done.toLocaleString() + ' of ' + total.toLocaleString() + ' pieces</span><span>Elapsed ' + hms(el) + '</span><span>About ' + hms(left) + ' left</span>';
+            await tick();
+          }
+          if (!trStopFlag || outU.some(Boolean)) { trRes[tgt] = assemble(P, outU); trCur = trCur || tgt; trTabs(); }
+        }
+        $('trStatus').textContent = (trStopFlag ? 'Stopped. ' : 'All done. ') + Object.keys(trRes).length + ' translation' + (Object.keys(trRes).length === 1 ? '' : 's') + ' ready below.';
+        window.__trKind = P;
+        if (user && Object.keys(trRes).length) saveHist({ k: 'translation', title: trBase, texts: { ...trRes }, ext: P.ext });
+      } catch (err) {
+        console.error(err);
+        $('trStatus').textContent = 'Something went wrong: ' + (err.message || err) + '. Check your internet connection for the first download.';
+      } finally {
+        $('trGo').disabled = false; $('trStop').style.display = 'none'; $('trBar').style.display = 'none';
+      }
+    };
+    $('trStats').innerHTML = '';
+
+    const trExt = () => (window.__trKind && window.__trKind.ext) || 'txt';
+    const trName = c => trBase + ' - ' + LNAME[c] + '.' + trExt();
+    $('trCopy').onclick = async () => { await navigator.clipboard.writeText($('trOut').value); $('trCopy').textContent = 'Copied'; setTimeout(() => $('trCopy').textContent = 'Copy', 1500); };
+    function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+    $('trSave').onclick = () => { if (trCur) saveBlob(new Blob([$('trOut').value], { type: 'text/plain' }), trName(trCur)); };
+    $('trZip').onclick = async () => {
+      const codes = Object.keys(trRes); if (!codes.length) return;
+      try {
+        if (!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+        const z = new window.JSZip(); codes.forEach(c => z.file(trName(c), trRes[c]));
+        saveBlob(await z.generateAsync({ type: 'blob' }), trBase + ' - translations.zip');
+      } catch (e) {
+        saveBlob(new Blob([codes.map(c => '===== ' + LNAME[c] + ' =====\n' + trRes[c]).join('\n\n')], { type: 'text/plain' }), trBase + ' - all translations.txt');
+        $('trStatus').textContent = 'Could not build a ZIP, so all languages were saved in one text file instead.';
+      }
+    };
+
+    // ---------- Privacy, Terms and Contact ----------
+    document.querySelectorAll('[data-site]').forEach(el => {
+      const k = el.dataset.site;
+      if (k === 'mail') { el.href = 'mailto:' + SITE.email; el.textContent = SITE.email; } else el.textContent = SITE[k];
+    });
+    const sitePlaceholder = /yourdomain\.com$/i.test(SITE.email) || /^your /i.test(SITE.owner);
+    document.querySelectorAll('.setup').forEach(el => el.hidden = !sitePlaceholder);
+    dlg.addEventListener('click', e => { if (e.target.closest('a')) closeAuth(); });
+    $('cCopy').onclick = async () => { try { await navigator.clipboard.writeText(SITE.email); toast('Email address copied.'); } catch (e) { toast(SITE.email); } };
+    $('cSend').onclick = () => {
+      const msg = $('cMsg').value.trim();
+      if (!msg) { toast('Please write a message first.'); $('cMsg').focus(); return; }
+      const topic = $('cTopic').value, name = $('cName').value.trim(), mail = $('cMail').value.trim();
+      let body = msg + '\n\n--\n' + (name ? 'Name: ' + name + '\n' : '') + (mail ? 'Reply to: ' + mail + '\n' : '');
+      if (topic === 'Bug report') body += 'Browser: ' + navigator.userAgent + '\n';
+      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('[' + BRAND + '] ' + topic) + '&body=' + encodeURIComponent(body);
+      toast('Opening your email app. If nothing opens, copy our address and email us directly.');
+    };
+
+    setPage();
+
+    $('copy').onclick = async () => { await navigator.clipboard.writeText(out.value); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy', 1500); };
+    $('save').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([out.value], { type: 'text/plain' }));
+      a.download = (file ? file.name.replace(/\.[^.]+$/, '') : 'transcript') + (fmt === 'srt' ? '.srt' : '.txt');
+      a.click(); URL.revokeObjectURL(a.href);
+    };
+  </script>
+</body>
+
+</html>

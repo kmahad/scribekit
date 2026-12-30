@@ -1,0 +1,3 @@
+# Keep the old copy of the page out of search so it does not compete with the home page
+/backup/*
+  X-Robots-Tag: noindex

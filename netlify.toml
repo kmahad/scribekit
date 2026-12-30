@@ -1,0 +1,61 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  command = "node build-pages.mjs"
+
+# Real page addresses without .html
+[[redirects]]
+  from = "/audio-to-text"
+  to = "/audio-to-text.html"
+  status = 200
+
+[[redirects]]
+  from = "/video-to-text"
+  to = "/video-to-text.html"
+  status = 200
+
+[[redirects]]
+  from = "/video-to-audio"
+  to = "/video-to-audio.html"
+  status = 200
+
+[[redirects]]
+  from = "/translate"
+  to = "/translate.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/history"
+  to = "/history.html"
+  status = 200
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200

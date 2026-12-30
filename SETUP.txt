@@ -1,0 +1,30 @@
+RXKMA site: real page addresses, phone-friendly layout, free-use counter
+
+WHAT IS IN THIS FOLDER
+  index.html                 the main file. EDIT THIS ONE when you change the site.
+  audio-to-text.html, video-to-text.html, video-to-audio.html, translate.html,
+  pricing.html, about.html, contact.html, history.html
+                             one real page per tool. They are made from index.html by build-pages.mjs.
+                             Do not edit them by hand: your changes would be overwritten.
+  privacy.html, terms.html   the legal pages (edit these directly)
+  site-config.js             your name, email, country, dates
+  build-pages.mjs            makes the page files + sitemap.xml
+  netlify.toml               tells Netlify how to build, which addresses to use, where the server code is
+  netlify/functions/usage.mjs  the free-use counter (server)
+  package.json               lets Netlify install what the counter needs
+  404.html                   page shown for addresses that do not exist
+  sitemap.xml                list of pages for Google (rebuilt on every deploy)
+  images: rxkma-logo.png, rxkma-logo-512.png, favicon.ico, favicon-96.png, apple-touch-icon.png, og-image.png
+
+TO UPDATE YOUR SITE
+  1. Replace the files in your GitHub repository with these (keep your own robots.txt).
+  2. Netlify rebuilds automatically. It runs build-pages.mjs, so the page files stay in step with index.html.
+  3. Settings you added before (USAGE_SALT, GUEST_DAILY_LIMIT) stay as they are.
+
+TO TEST ON YOUR OWN COMPUTER (optional)
+  Open index.html by double-clicking: it works, using #links.
+  For the real addresses, deploy to Netlify.
+
+AFTER YOU DEPLOY
+  - Open /audio-to-text, /pricing and /translate directly in the address bar. Each should open its own page.
+  - In Google Search Console, open Sitemaps and submit  sitemap.xml  again.
